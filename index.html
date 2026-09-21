@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5f1734">
+<title>Shubham & Ashwini — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#7c173b;--deep:#3d0b24;--rose:#ed9db0;--blush:#f9dce3;
+  --gold:#d9aa50;--gold2:#f2d58e;--cream:#fff8ed;--ink:#39252d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+body.locked{overflow:hidden}
+audio{display:none}
+.music{
+  position:fixed;right:16px;bottom:16px;z-index:90;width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(255,231,174,.65);background:#651533;color:white;font-size:19px;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);cursor:pointer
+}
+.music.playing{animation:pulse 1.7s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(217,170,80,.16)}}
+
+
+/* GENTLE SCROLL GUIDE */
+.scroll-guide{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(18px);z-index:88;
+  display:flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(217,170,80,.62);background:rgba(61,11,36,.94);
+  color:#f7ddb1;font:600 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+  box-shadow:0 10px 30px rgba(0,0,0,.24);opacity:0;pointer-events:none;
+  transition:opacity .7s ease,transform .7s ease;backdrop-filter:blur(8px);cursor:pointer;
+}
+.scroll-guide.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.scroll-guide .arrow{font-size:18px;line-height:1;animation:scrollArrow 1.5s ease-in-out infinite}
+@keyframes scrollArrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@media(max-width:560px){
+  .scroll-guide{bottom:74px;padding:9px 15px;font-size:9px}
+}
+
+/* INTRO */
+.intro{
+  position:fixed;inset:0;z-index:9999;overflow:hidden;display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 18% 15%,rgba(237,157,176,.25),transparent 28%),
+    radial-gradient(circle at 84% 20%,rgba(217,170,80,.22),transparent 25%),
+    linear-gradient(145deg,#37091f,#681533 48%,#952450);
+  color:white;transition:opacity .8s ease,visibility .8s ease
+}
+.intro.hide{opacity:0;visibility:hidden}
+.intro-inner{width:min(92vw,560px);text-align:center;position:relative;z-index:8;padding:24px 14px}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#f7ddb1}
+.names-mini{font:500 clamp(34px,8vw,58px)/1 Cormorant Garamond,serif;margin:8px 0}
+.names-mini span{font-family:Great Vibes,cursive;color:var(--gold2);font-size:.72em}
+.hint{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f7ddb1;margin-bottom:16px}
+
+.scratch{
+  width:min(100%,460px);height:235px;margin:auto;position:relative;border-radius:28px;overflow:hidden;
+  border:1px solid rgba(255,223,151,.58);box-shadow:0 28px 80px rgba(0,0,0,.32);touch-action:none
+}
+.reveal{
+  position:absolute;inset:0;display:grid;place-content:center;text-align:center;
+  background:
+    radial-gradient(circle at 25% 20%,rgba(237,157,176,.45),transparent 32%),
+    linear-gradient(135deg,#fff9ee,#ffe4df);
+  color:var(--wine)
+}
+.reveal small{letter-spacing:.22em;text-transform:uppercase;color:#a37a30;font-weight:600}
+.reveal strong{font:600 clamp(38px,8vw,58px)/1.1 Cormorant Garamond,serif;margin:8px 0}
+.reveal em{font:400 30px Great Vibes,cursive;color:#b43a61}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.shine{
+  position:absolute;inset:-70%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 43%,rgba(255,255,255,.34) 50%,transparent 57%);
+  animation:shine 3s ease-in-out infinite
+}
+@keyframes shine{0%,35%{transform:translateX(-50%) rotate(8deg)}65%,100%{transform:translateX(50%) rotate(8deg)}}
+.progress{width:280px;max-width:70vw;height:4px;background:rgba(255,255,255,.17);border-radius:10px;margin:15px auto;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffe4a9,var(--rose));transition:width .15s ease}
+.note{font:italic 13px Cormorant Garamond,serif;color:#ecd8dc}
+
+/* MAGIC */
+.field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.balloon{position:absolute;bottom:-100px;width:44px;height:58px;border-radius:52% 52% 48% 48%;opacity:0;animation:rise var(--dur) ease-in forwards;filter:drop-shadow(0 7px 7px rgba(0,0,0,.12))}
+.balloon:after{content:"";position:absolute;left:50%;top:58px;width:1px;height:80px;background:rgba(255,255,255,.55)}
+@keyframes rise{10%{opacity:1}100%{opacity:.9;transform:translate3d(var(--x),calc(-100vh - 160px),0) rotate(var(--r))}}
+.heart{position:absolute;bottom:-40px;color:#ffd6df;opacity:0;font-size:var(--s);animation:heart 4.8s ease-out forwards}
+@keyframes heart{10%{opacity:1}100%{opacity:0;transform:translate3d(var(--x),-110vh,0) rotate(var(--r)) scale(1.25)}}
+.petal{position:absolute;top:-20px;width:9px;height:14px;border-radius:80% 20% 80% 20%;animation:petal var(--dur) linear forwards}
+@keyframes petal{to{transform:translate3d(var(--x),110vh,0) rotate(700deg);opacity:0}}
+
+/* DOOR */
+.door{position:absolute;top:0;bottom:0;width:50.5%;z-index:20;opacity:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(82,34,29,.98),rgba(151,94,47,.98)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 3px,transparent 3px 38px);
+  box-shadow:inset 0 0 0 2px rgba(235,196,105,.38),inset 0 0 45px rgba(0,0,0,.3);
+  transition:transform 1.15s cubic-bezier(.76,0,.24,1),opacity .15s ease
+}
+.door:before{content:"";position:absolute;inset:5%;border:2px solid rgba(235,196,105,.52);border-radius:14px}
+.door:after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#ffe5a4,#b78931 65%,#644018);box-shadow:0 0 18px rgba(255,229,164,.5)}
+.left{left:0;transform:translateX(-102%)} .left:after{right:22px}
+.right{right:0;transform:translateX(102%)} .right:after{left:22px}
+.intro.door-close .door{opacity:1;transform:translateX(0)}
+.intro.door-open .left{transform:translateX(-102%)}
+.intro.door-open .right{transform:translateX(102%)}
+.intro.door-open .intro-inner{opacity:.08;transform:scale(1.04);transition:.75s ease}
+
+/* MAIN */
+.hero{min-height:100svh;display:grid;place-items:center;padding:48px 18px;text-align:center;position:relative;
+  background:linear-gradient(rgba(58,10,32,.45),rgba(58,10,32,.62)),url("assets/shubham-ashwini.jpg") center 26%/cover no-repeat;color:white}
+.hero:after{content:"";position:absolute;inset:16px;border:1px solid rgba(240,207,130,.65);border-radius:26px}
+.hero-content{position:relative;z-index:2;background:rgba(60,12,34,.32);backdrop-filter:blur(5px);padding:28px 26px;border-radius:22px}
+.hero h1{font:500 clamp(55px,10vw,100px)/.85 Cormorant Garamond,serif;margin:8px 0}
+.hero h1 span{display:block}.hero h1 em{display:block;font:400 .68em Great Vibes,cursive;color:#f6d88f;margin:.12em 0}
+.hero p{font:500 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.section{padding:84px 18px}.inner{width:min(1080px,100%);margin:auto;text-align:center}
+.section h2{font:500 clamp(42px,7vw,70px)/1 Cormorant Garamond,serif;color:var(--wine);margin:0 0 16px}
+.lead{max-width:720px;margin:0 auto;font:400 22px/1.6 Cormorant Garamond,serif}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:34px auto}
+.count div{padding:22px 10px;border:1px solid rgba(217,170,80,.42);background:white;border-radius:18px}
+.count strong{display:block;font:600 48px Cormorant Garamond,serif;color:var(--wine)}
+.count span{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#7f6972}
+.story{background:#fff1ec}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:35px}
+.card{background:white;padding:26px 20px;border-radius:22px;box-shadow:0 14px 36px rgba(91,32,51,.08);border:1px solid rgba(217,170,80,.28)}
+.card h3{font:600 29px Cormorant Garamond,serif;color:var(--wine);margin:8px 0}
+.card p{line-height:1.65;color:#725c64}
+.events{background:linear-gradient(180deg,#fff9ef,#fbe8df)}
+.events .cards{grid-template-columns:repeat(3,1fr)}
+.event:nth-child(1){background:linear-gradient(145deg,#fff0f3,#ffe0d1)}
+.event:nth-child(2){background:linear-gradient(145deg,#fff7d9,#f8e7b4)}
+.event:nth-child(3){background:linear-gradient(145deg,#f0e5ff,#ffe4ee)}
+.photo{background:#4b102b;color:white}
+.photo h2{color:#fff3df}
+.photo-frame{width:min(520px,100%);margin:30px auto 0;padding:12px;border-radius:28px;background:linear-gradient(135deg,#d7aa50,#f3d995,#ba7e31,#efb6c4)}
+.photo-frame img{display:block;width:100%;border-radius:19px}
+.venue{background:#fff8ed}
+.venue-box{max-width:760px;margin:30px auto 0;padding:34px;background:white;border-radius:24px;border:1px solid rgba(217,170,80,.35);box-shadow:0 16px 38px rgba(91,32,51,.08)}
+.venue-box h3{font:600 34px Cormorant Garamond,serif;color:var(--wine)}
+.map-card{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#fffaf1,#fff);border:1px solid rgba(164,122,50,.22)}
+.map-address{margin:8px 0 18px;color:#6f5a52;line-height:1.6}
+.map-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,#b88635,#e2bd67);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 22px rgba(164,122,50,.2);transition:transform .2s ease,box-shadow .2s ease}
+.map-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(164,122,50,.28)}
+footer{padding:68px 18px 54px;text-align:center;background:linear-gradient(135deg,#390a21,#79183a);color:#f9eadb;position:relative;overflow:hidden}
+footer h2{font:500 52px Cormorant Garamond,serif;margin:7px 0}
+footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
+.footer-family-wrap{max-width:760px;margin:28px auto 0;padding:24px 18px 20px;border-top:1px solid rgba(242,213,142,.3);border-bottom:1px solid rgba(242,213,142,.22)}
+.footer-family-label{font:600 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f2d58e;margin-bottom:12px}
+.footer-invitation-message{font:500 18px Cormorant Garamond,serif;line-height:1.7;color:#fff6e8;margin:0 auto 20px}
+.footer-invitation-message div+div{margin-top:2px}
+.footer-love-message{margin:22px auto 0;font:italic 17px Cormorant Garamond,serif;line-height:1.65;color:#f9eadb}
+.footer-love-message:first-letter{font-style:normal}
+.footer-scroll-cta{margin:25px auto 0;font:600 13px Inter,sans-serif;letter-spacing:.08em;color:#f2d58e}
+
+.footer-families{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;font:500 25px Cormorant Garamond,serif;color:#fff6e8}
+.footer-dot{color:#f2d58e;font-size:18px}
+.footer-namaskar{margin:19px 0 8px;font:italic 19px Cormorant Garamond,serif;color:#f9eadb}
+.footer-business{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:9px 15px;border:1px solid rgba(242,213,142,.34);border-radius:999px;color:#f2d58e;font:600 12px Inter,sans-serif;letter-spacing:.08em}
+@media(max-width:560px){footer{padding-bottom:44px}.footer-invitation-message{font-size:17px}.footer-love-message{font-size:16px}.footer-families{font-size:22px;gap:9px 13px}.footer-dot{font-size:14px}.footer-family-wrap{padding-left:10px;padding-right:10px}}
+
+@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.events .cards{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .scratch{height:215px}.cards{grid-template-columns:1fr}.count{grid-template-columns:1fr 1fr}
+  .count strong{font-size:40px}.hero{background-position:56% center}.section{padding:66px 15px}
+}
+</style>
+
+<style id="wedding-layout-upgrades">
+.prewedding{background:linear-gradient(180deg,#fff9ef,#fdf0f1)}
+.teaser{background:linear-gradient(145deg,#4b102b,#76193b);color:#fff}
+.teaser h2{color:#fff2df}
+.teaser .lead{color:#f8dfe4}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.media-placeholder{
+  min-height:245px;border-radius:26px;padding:30px 20px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  border:1px solid rgba(217,170,80,.35);
+  background:linear-gradient(145deg,#fff,#fff0f2);
+  box-shadow:0 15px 40px rgba(91,32,51,.08)
+}
+.media-placeholder span{font-size:42px;margin-bottom:12px}
+.media-placeholder strong{font:600 30px Cormorant Garamond,serif;color:#7c173b}
+.media-placeholder small{margin-top:8px;color:#806b72}
+.video-placeholder{
+  min-height:380px;max-width:850px;margin:34px auto 0;border-radius:28px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;
+  background:
+    linear-gradient(rgba(40,7,24,.35),rgba(40,7,24,.72)),
+    radial-gradient(circle at 50% 30%,#b35a76,#35101f);
+  border:1px solid rgba(242,213,142,.45);
+  box-shadow:0 25px 60px rgba(0,0,0,.25)
+}
+.video-placeholder strong{display:block;font:600 38px Cormorant Garamond,serif}
+.video-placeholder span{display:block;margin-top:5px;color:#f5dfe2}
+.play-ring{
+  width:78px;height:78px;border:2px solid #f2d58e;border-radius:50%;display:grid;place-items:center;
+  color:#f2d58e;font-size:25px;padding-left:4px;box-shadow:0 0 35px rgba(242,213,142,.2)
+}
+.story-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.story-step{position:relative;background:#fff;border-radius:24px;padding:28px 22px;text-align:left;border:1px solid rgba(217,170,80,.28)}
+.story-number{font:600 13px Inter,sans-serif;letter-spacing:.15em;color:#b48739}
+.story-step h3{font:600 31px Cormorant Garamond,serif;color:#7c173b;margin:10px 0 5px}
+.story-step p{color:#755e67;line-height:1.6;margin:0}
+.blessings{background:linear-gradient(180deg,#fff8ed,#fbe7ee)}
+.blessing-box{
+  max-width:680px;margin:32px auto 0;padding:28px;border-radius:26px;background:#fff;
+  border:1px solid rgba(217,170,80,.34);box-shadow:0 16px 40px rgba(91,32,51,.08)
+}
+.blessing-box input,.blessing-box textarea{
+  width:100%;border:1px solid #ead7d4;border-radius:14px;padding:13px 15px;margin-bottom:12px;
+  font:15px Inter,sans-serif;background:#fffaf7;color:#39252d;outline:none
+}
+.blessing-box textarea{resize:vertical}
+.blessing-box button{
+  border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#7c173b,#b8325a);
+  color:white;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(124,23,59,.18)
+}
+.blessing-thanks{min-height:22px;margin-top:12px;color:#7c173b;font:500 14px Inter,sans-serif}
+.blessing-social{margin-top:16px;padding-top:16px;border-top:1px solid rgba(124,23,59,.12)}
+.blessing-social-title{font:600 13px Inter,sans-serif;color:#7c173b;margin-bottom:10px}
+.blessing-social-actions{display:flex;gap:10px;flex-wrap:wrap}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:999px;text-decoration:none;font:600 12px Inter,sans-serif;letter-spacing:.02em;transition:transform .2s ease,box-shadow .2s ease}
+.social-btn:hover{transform:translateY(-2px)}
+.whatsapp-btn{background:#25d366;color:#fff;box-shadow:0 8px 18px rgba(37,211,102,.18)}
+.instagram-btn{background:linear-gradient(135deg,#7c173b,#c34c75);color:#fff;box-shadow:0 8px 18px rgba(124,23,59,.16)}
+@media(max-width:560px){.blessing-social-actions{flex-direction:column}.social-btn{width:100%}}
+
+@media(max-width:800px){
+  .media-grid,.story-timeline{grid-template-columns:1fr}
+  .media-placeholder{min-height:180px}
+  .video-placeholder{min-height:290px}
+}
+
+/* CELEBRATION CARDS — responsive and isolated so they never affect the rest of the page */
+.events{
+  background:linear-gradient(180deg,#250811 0%,#17050d 100%);
+  color:#f8eadc;
+  overflow:hidden;
+}
+.events .inner{max-width:1180px}
+.events .kicker{color:#e2bd67}
+.events h2{color:#f8eadc}
+.events .lead{color:#d9c0c2 !important;max-width:760px}
+.celebration-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  margin:42px auto 0;
+  align-items:stretch;
+}
+.celebration-card{
+  min-width:0;
+  overflow:hidden;
+  border:1px solid rgba(220,181,96,.55);
+  background:#16060d;
+  box-shadow:0 18px 48px rgba(0,0,0,.28);
+  border-radius:0;
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+}
+.celebration-photo{
+  width:100%;
+  aspect-ratio:1.56 / 1;
+  overflow:hidden;
+  background:#2b0b17;
+  flex:none;
+}
+.celebration-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.celebration-body{
+  position:relative;
+  padding:34px 30px 38px;
+  flex:1;
+  background:linear-gradient(180deg,#17060d,#11040a);
+}
+.celebration-date{
+  color:#dcb86a;
+  font:500 14px/1.8 Inter,sans-serif;
+  letter-spacing:.27em;
+  text-transform:uppercase;
+  padding-right:44px;
+}
+.celebration-icon{
+  position:absolute;
+  right:28px;
+  top:31px;
+  color:#e2bd67;
+  font-size:25px;
+  line-height:1;
+}
+.celebration-body h3{
+  margin:25px 0 12px;
+  color:#fff8ef;
+  font:500 clamp(36px,4vw,48px)/1 Cormorant Garamond,serif;
+}
+.celebration-copy{
+  max-width:34ch;
+  color:#cdaeb1;
+  font:500 14px/1.9 Inter,sans-serif;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.celebration-time{
+  margin-top:22px;
+  color:#fff7ec;
+  font:400 19px/1.4 Cormorant Garamond,serif;
+}
+.celebration-rule{
+  width:68px;
+  height:1px;
+  margin:28px 0 20px;
+  background:#d9aa50;
+}
+.celebration-location{
+  color:#b99678;
+  font:500 11px/1.7 Inter,sans-serif;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.wedding-mini .celebration-photo{aspect-ratio:1.56 / 1}
+.wedding-mini .celebration-body h3{margin-top:18px}
+@media (max-width:980px){
+  .celebration-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .celebration-card:last-child{grid-column:1 / -1;max-width:520px;width:100%;justify-self:center}
+}
+/* MAGICAL EVENT FLOWERS — starts when the celebrations section enters the screen */
+.events{position:relative}
+.event-flower-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.event-flower{position:absolute;top:-12vh;left:var(--x);width:var(--s);height:var(--s);display:grid;place-items:center;font-family:Georgia,serif;font-size:var(--fs);line-height:1;color:var(--c);text-shadow:0 0 12px rgba(255,255,255,.12);opacity:0;transform:translate3d(0,-40px,0) rotate(0deg) scale(.8)}
+.events.flowers-active .event-flower{animation:celebrationFall var(--d) linear var(--delay) forwards}
+@keyframes celebrationFall{0%{opacity:0;transform:translate3d(0,-40px,0) rotate(0deg) scale(.72)}8%{opacity:.95}50%{opacity:.92;transform:translate3d(var(--drift),48vh,0) rotate(150deg) scale(1)}82%{opacity:.88}100%{opacity:0;transform:translate3d(calc(var(--drift) * -0.35),112vh,0) rotate(330deg) scale(.82)}}
+.event-flower.heart{font-family:Arial,sans-serif;font-size:var(--fs)}
+.celebration-location-link{display:block;text-decoration:none;transition:color .2s ease,transform .2s ease}
+.celebration-location-link:hover{color:#f0cf83;transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.events.flowers-active .event-flower{animation:none;opacity:0}}
+
+@media (max-width:600px){
+  .events{padding-left:14px;padding-right:14px}
+  .celebration-grid{grid-template-columns:1fr;gap:18px;margin-top:30px}
+  .celebration-card:last-child{grid-column:auto;max-width:none}
+  .celebration-photo{aspect-ratio:1.52 / 1}
+  .celebration-body{padding:30px 22px 32px}
+  .celebration-date{font-size:11px;letter-spacing:.22em;padding-right:38px}
+  .celebration-icon{right:21px;top:28px;font-size:23px}
+  .celebration-body h3{font-size:42px;margin:22px 0 11px}
+  .celebration-copy{font-size:12px;line-height:1.85;letter-spacing:.13em}
+  .celebration-time{font-size:18px;margin-top:18px}
+  .celebration-rule{margin:23px 0 17px}
+  .celebration-location{font-size:10px;letter-spacing:.12em}
+}
+
+</style>
+
+</head>
+<body class="locked">
+<audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
+<button id="musicBtn" class="music" aria-label="Pause or play music">♪</button>
+<button id="scrollGuide" class="scroll-guide" aria-label="Scroll to explore more">Scroll to explore <span class="arrow">↓</span></button>
+
+<div id="intro" class="intro">
+  <div id="balloons" class="field"></div>
+  <div id="hearts" class="field"></div>
+  <div id="petals" class="field"></div>
+  <div class="door left"></div><div class="door right"></div>
+
+  <div class="intro-inner">
+    <div class="kicker">With love, blessings & a little magic</div>
+    <div class="names-mini">Shubham <span>&</span> Ashwini</div>
+    <div class="hint">Scratch the golden veil</div>
+    <div id="scratch" class="scratch">
+      <div class="reveal">
+        <small>Save the date</small>
+        <strong>29 · 01 · 2027</strong>
+        <em>Shubham & Ashwini</em>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+      <div class="shine"></div>
+    </div>
+    <div class="progress"><span id="progress"></span></div>
+    <div class="note">Scratch just a little — at 20% the music & magic begin ✨</div>
+  </div>
+</div>
+
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <p>With the blessings of our families</p>
+    <h1><span>Shubham</span><em>&</em><span>Ashwini</span></h1>
+    <p>29 January 2027</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="inner">
+    <div class="kicker" style="color:#a47a32">Until two souls become one</div>
+    <h2>Our Big Day</h2>
+    <div class="count">
+      <div><strong id="days">00</strong><span>Days</span></div>
+      <div><strong id="hours">00</strong><span>Hours</span></div>
+      <div><strong id="minutes">00</strong><span>Minutes</span></div>
+      <div><strong id="seconds">00</strong><span>Seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section story">
+  <div class="inner">
+    <div class="kicker" style="color:#a47a32">Two hearts · One journey</div>
+    <h2>Our Story</h2>
+    <p class="lead">Every love story has little moments that become lifelong memories. This space will hold Shubham & Ashwini’s real story — from the first hello to the promise of forever.</p>
+    <div class="story-timeline">
+      <article class="story-step"><div class="story-number">01</div><h3>The Beginning</h3><p>Where our story first started.</p></article>
+      <article class="story-step"><div class="story-number">02</div><h3>The Journey</h3><p>The moments, laughter and memories that brought us closer.</p></article>
+      <article class="story-step"><div class="story-number">03</div><h3>The Promise</h3><p>Two families, two hearts and one beautiful future.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section prewedding">
+  <div class="inner">
+    <div class="kicker">Before the big day</div>
+    <h2>Our Pre-Wedding</h2>
+    <p class="lead">A little collection of our favourite moments. Your pre-wedding photos and reels will be added here.</p>
+    <div class="media-grid">
+      <div class="media-placeholder"><span>📸</span><strong>Pre-Wedding Photos</strong><small>Photos coming soon</small></div>
+      <div class="media-placeholder"><span>🎞️</span><strong>Pre-Wedding Reels</strong><small>Reels coming soon</small></div>
+      <div class="media-placeholder"><span>💍</span><strong>Our Favourite Moments</strong><small>Memories coming soon</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section teaser">
+  <div class="inner">
+    <div class="kicker">A glimpse of forever</div>
+    <h2>Wedding Teaser</h2>
+    <p class="lead">The cinematic wedding teaser will live here. Upload your video later and it can become a full-screen, elegant video experience.</p>
+    <div class="video-placeholder">
+      <div class="play-ring">▶</div>
+      <div><strong>Wedding Teaser</strong><span>Video coming soon</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section events" id="celebrations">
+  <div class="event-flower-field" id="eventFlowerField" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="kicker">Celebrate with us</div>
+    <h2>Wedding Celebrations</h2>
+    <p class="lead" style="color:#e4cfd0">A few beautiful moments before we begin our forever.</p>
+
+    <div class="celebration-grid">
+      <article class="celebration-card">
+        <div class="celebration-photo">
+          <img src="assets/haldi-reference.jpg" alt="Haldi celebration details">
+        </div>
+        <div class="celebration-body">
+          <div class="celebration-date">THURSDAY · 28<br>JANUARY 2027</div>
+          <div class="celebration-icon" aria-hidden="true">✿</div>
+          <h3>Haldi</h3>
+          <div class="celebration-copy">A sacred blessing of turmeric, love &amp; new beginnings</div>
+          <div class="celebration-rule"></div>
+          <a class="celebration-location celebration-location-link" href="https://www.google.com/maps/search/?api=1&query=Lonkar%20Jewellers%2C%20Adgaon%20Bk%2C%20Maharashtra" target="_blank" rel="noopener noreferrer" aria-label="Open Haldi location in Google Maps">📍 Adgaon Bk · Lonkar Jewellers</a>
+        </div>
+      </article>
+
+      <article class="celebration-card">
+        <div class="celebration-photo">
+          <img src="assets/sangeet-reference.jpg" alt="Sangeet celebration details">
+        </div>
+        <div class="celebration-body">
+          <div class="celebration-date">THURSDAY · 28<br>JANUARY 2027</div>
+          <div class="celebration-icon" aria-hidden="true">♬</div>
+          <h3>Sangeet</h3>
+          <div class="celebration-copy">Two families, one dance floor — an evening of pure joy</div>
+          <div class="celebration-time">7:00 PM – 10:00 PM</div>
+          <div class="celebration-rule"></div>
+          <div class="celebration-location">At Pushpanjali Mangal Karyalay &amp; Lawn</div>
+        </div>
+      </article>
+
+      <article class="celebration-card wedding-mini">
+        <div class="celebration-photo">
+          <img src="assets/shubham-ashwini.jpg" alt="Shubham and Ashwini">
+        </div>
+        <div class="celebration-body">
+          <div class="celebration-date">FRIDAY · 29 JANUARY 2027</div>
+          <div class="celebration-icon" aria-hidden="true">♡</div>
+          <h3>Wedding</h3>
+          <div class="celebration-copy">Two hearts, two families, one beautiful forever.</div>
+          <div class="celebration-rule"></div>
+          <div class="celebration-location">Pushpanjali Mangal Karyalay &amp; Lawn · Akot</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section photo">
+  <div class="inner">
+    <div class="kicker">Together, always</div>
+    <h2>Shubham & Ashwini</h2>
+    <div class="photo-frame"><img src="assets/shubham-ashwini.jpg" alt="Shubham and Ashwini"></div>
+  </div>
+</section>
+
+<section class="section venue">
+  <div class="inner">
+    <div class="kicker" style="color:#a47a32">Find your way to us</div>
+    <h2>The Venue</h2>
+    <div class="venue-box">
+      <p>WEDDING VENUE</p>
+      <h3>Pushpanjali Mangal Karyalay & Lawn</h3>
+      <p>We look forward to celebrating this beautiful day with you.</p>
+      <div class="map-card">
+        <div class="kicker" style="color:#a47a32;margin-bottom:4px">📍 Akot, Maharashtra</div>
+        <div class="map-address">Opp. Essar Petrol Pump, Akola Road, Akot, Maharashtra 444101</div>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Pushpanjali%20Mangal%20Karyalay%20%26%20Lawn%2C%20Opp%20Essar%20Petrol%20Pump%2C%20Akola%20Road%2C%20Akot%2C%20Maharashtra%20444101" target="_blank" rel="noopener noreferrer" aria-label="Open Pushpanjali Mangal Karyalay and Lawn in Google Maps">🗺️ Open Location in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section blessings">
+  <div class="inner">
+    <div class="kicker">With love from everyone</div>
+    <h2>Your Blessings</h2>
+    <p class="lead">Leave a message, a blessing or a little note for Shubham & Ashwini. This will become a beautiful collection of wishes to keep forever.</p>
+    <div class="blessing-box">
+      <input id="blessingName" type="text" placeholder="Your name">
+      <textarea id="blessingMessage" rows="4" placeholder="Write your blessing..."></textarea>
+      <button id="blessingBtn" type="button">Send Blessing ♥</button>
+      <div id="blessingThanks" class="blessing-thanks" aria-live="polite"></div>
+      <div id="blessingSocial" class="blessing-social" hidden>
+        <div class="blessing-social-title">Your blessing is ready to send 💛</div>
+        <div class="blessing-social-actions">
+          <a id="whatsappBlessing" class="social-btn whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">💬 Send on WhatsApp</a>
+          <a class="social-btn instagram-btn" href="https://www.instagram.com/lonkar_shubham19/" target="_blank" rel="noopener noreferrer">📷 Instagram · @lonkar_shubham19</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>शुभं भवतु</p>
+  <h2>Shubham <em>&</em> Ashwini</h2>
+  <p>29 January 2027</p>
+
+  <div class="footer-family-wrap" aria-label="Families and invitation details">
+    <div class="footer-invitation-message">
+      <div>आप सभी के स्नेह, आशीर्वाद एवं शुभकामनाओं से</div>
+      <div>हमारे जीवन का यह नया अध्याय और भी मंगलमय बने।</div>
+    </div>
+    <div class="footer-families">
+      <span>लोणकर परिवार</span>
+      <span class="footer-dot">✦</span>
+      <span>नेरकर परिवार</span>
+    </div>
+    <div class="footer-namaskar">सस्नेह आमंत्रण एवं हार्दिक शुभकामनाएँ</div>
+    <div class="footer-business">॥ लोणकर ज्वेलर्स ॥ ✨</div>
+    <div class="footer-love-message">💕 <span>आपका आगमन हमारे लिए आशीर्वाद है,</span><br><span>आइए साथ मिलकर प्रेम, खुशियाँ और इस शुभ मिलन का आनंद लें।</span></div>
+    <div class="footer-scroll-cta">आइए… इस खूबसूरत सफ़र का आनंद लें ↓</div>
+  </div>
+</footer>
+</main>
+
+<script>
+const audio=document.getElementById('bgMusic');
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',async()=>{
+  if(audio.paused){try{await audio.play();musicBtn.textContent='❚❚';musicBtn.classList.add('playing')}catch(e){}}
+  else{audio.pause();musicBtn.textContent='♪';musicBtn.classList.remove('playing')}
+});
+
+const wedding=new Date('2027-01-29T00:00:00+05:30');
+function tick(){
+  let n=Math.max(0,wedding-new Date());
+  let d=Math.floor(n/86400000);n%=86400000;
+  let h=Math.floor(n/3600000);n%=3600000;
+  let m=Math.floor(n/60000);n%=60000;
+  let s=Math.floor(n/1000);
+  days.textContent=String(d).padStart(2,'0');hours.textContent=String(h).padStart(2,'0');
+  minutes.textContent=String(m).padStart(2,'0');seconds.textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+const intro=document.getElementById('intro');
+const canvas=document.getElementById('scratchCanvas');
+const box=document.getElementById('scratch');
+const prog=document.getElementById('progress');
+const ctx=canvas.getContext('2d',{willReadFrequently:true});
+let active=false,done=false,last=0;
+
+function setup(){
+  const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);
+  canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';
+  ctx.setTransform(d,0,0,d,0,0);
+  let g=ctx.createLinearGradient(0,0,r.width,r.height);
+  g.addColorStop(0,'#b9822b');g.addColorStop(.23,'#f3d58b');g.addColorStop(.52,'#c5943d');g.addColorStop(.78,'#f3d77f');g.addColorStop(1,'#a97226');
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+  ctx.globalAlpha=.18;ctx.fillStyle='#fff7dc';
+  for(let y=16;y<r.height;y+=21)for(let x=16;x<r.width;x+=21){ctx.beginPath();ctx.arc(x,y,1.2,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;ctx.fillStyle='rgba(74,38,15,.68)';ctx.textAlign='center';ctx.font='600 13px Inter';
+  ctx.fillText('SCRATCH HERE',r.width/2,r.height/2-4);ctx.font='12px Inter';ctx.fillText('to reveal the date',r.width/2,r.height/2+18);
+}
+function pt(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function scratch(e){
+  if(done)return;e.preventDefault();let p=pt(e);
+  ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(p.x,p.y,27,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(p.x+(Math.random()*10-5),p.y+(Math.random()*10-5),15,0,Math.PI*2);ctx.fill();
+  check();
+}
+function check(){
+  if(Date.now()-last<130)return;last=Date.now();
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let gone=0,total=0;
+  for(let i=3;i<data.length;i+=40){total++;if(data[i]<70)gone++}
+  let pct=Math.min(100,Math.round(gone/total*100));prog.style.width=pct+'%';
+  if(pct>=20)finish();
+}
+let audioStarted=false;
+
+// MOBILE AUDIO: the first real touch starts the actual song immediately.
+// We deliberately do NOT start muted/near-silent and wait for 20%, because
+// mobile browsers may treat that later call as a new autoplay attempt.
+function startMusicFromGesture(){
+  if(audioStarted && !audio.paused)return;
+  audioStarted=true;
+  audio.muted=false;
+  audio.volume=.82;
+  // IMPORTANT: do not call load(), await, setTimeout, or any other async
+  // operation here. Mobile Chrome must see play() directly inside the
+  // user's touch/click gesture.
+  const p=audio.play();
+  if(p && typeof p.catch==='function'){
+    p.catch(()=>{
+      audioStarted=false;
+      musicBtn.textContent='♪';
+      musicBtn.classList.remove('playing');
+    });
+  }
+  musicBtn.textContent='❚❚';
+  musicBtn.classList.add('playing');
+}
+
+function startMusic(){
+  audio.muted=false;
+  audio.volume=.82;
+  if(audio.paused){
+    const p=audio.play();
+    if(p && typeof p.catch==='function') p.catch(()=>{});
+  }
+  musicBtn.textContent='❚❚';
+  musicBtn.classList.add('playing');
+}
+
+function balloonMagic(){
+  const f=document.getElementById('balloons'),colors=['#f2a6b6','#edc969','#d1b2ea','#f7c7aa','#f5d7df','#fff0c0'];
+  for(let i=0;i<24;i++){let b=document.createElement('i');b.className='balloon';b.style.left=(2+Math.random()*96)+'%';b.style.background=colors[i%colors.length];b.style.setProperty('--dur',(4.5+Math.random()*3)+'s');b.style.setProperty('--x',((Math.random()*2-1)*130)+'px');b.style.setProperty('--r',((Math.random()*2-1)*25)+'deg');b.style.animationDelay=(Math.random()*.8)+'s';f.appendChild(b)}
+}
+function heartMagic(){
+  const f=document.getElementById('hearts'),symbols=['♥','♡','❤'];
+  for(let i=0;i<32;i++){let h=document.createElement('i');h.className='heart';h.textContent=symbols[i%3];h.style.left=(2+Math.random()*96)+'%';h.style.setProperty('--s',(17+Math.random()*23)+'px');h.style.setProperty('--x',((Math.random()*2-1)*160)+'px');h.style.setProperty('--r',((Math.random()*2-1)*35)+'deg');h.style.animationDelay=(Math.random()*1.2)+'s';f.appendChild(h)}
+}
+function petalMagic(){
+  const f=document.getElementById('petals'),colors=['#f2a6b6','#f9d7df','#e6c46f','#fff0d9'];
+  for(let i=0;i<42;i++){let p=document.createElement('i');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.background=colors[i%4];p.style.setProperty('--dur',(3.3+Math.random()*3)+'s');p.style.setProperty('--x',((Math.random()*2-1)*180)+'px');p.style.animationDelay=(Math.random()*1.4)+'s';f.appendChild(p)}
+}
+async function finish(){
+  if(done)return;done=true;prog.style.width='100%';
+  // Music was started by the first touch gesture. Keep it playing.
+  startMusic();
+  balloonMagic();heartMagic();petalMagic();
+  canvas.style.transition='opacity .55s ease,transform .55s ease';canvas.style.opacity='0';canvas.style.transform='scale(1.04)';
+  setTimeout(()=>intro.classList.add('door-close'),280);
+  setTimeout(()=>intro.classList.add('door-open'),980);
+  setTimeout(()=>{intro.classList.add('hide');document.body.classList.remove('locked')},1900);
+  setTimeout(()=>{
+    intro.remove();
+    // After the magical reveal, give the guest a gentle visual nudge downward
+    // so it is immediately clear there is more invitation content below.
+    gentleFirstScroll();
+    showScrollGuide();
+  },2800);
+}
+
+function slowScrollBy(distance){
+  const reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion){window.scrollBy(0,distance);return;}
+  const start=window.scrollY, startTime=performance.now();
+  const duration=window.innerWidth<=560?1500:1700;
+  function step(now){
+    const t=Math.min(1,(now-startTime)/duration);
+    const eased=t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+    window.scrollTo(0,start+distance*eased);
+    if(t<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function gentleFirstScroll(){
+  if(window.scrollY>12)return;
+  slowScrollBy(window.innerWidth<=560?135:180);
+}
+const scrollGuide=document.getElementById('scrollGuide');
+scrollGuide.addEventListener('click',()=>{
+  const distance=Math.max(220,Math.round(window.innerHeight*.72));
+  slowScrollBy(distance);
+});
+function showScrollGuide(){
+  setTimeout(()=>scrollGuide.classList.add('show'),900);
+}
+canvas.addEventListener('pointerdown',e=>{
+  active=true;
+  // Directly start the real song from the user's finger gesture.
+  startMusicFromGesture();
+  scratch(e);
+},{passive:false});
+canvas.addEventListener('pointermove',e=>{if(active)scratch(e)},{passive:false});
+window.addEventListener('pointerup',()=>active=false);
+
+// Extra mobile compatibility: some WebKit builds recognize touchstart/touchend
+// differently from pointer events. These only run the one-time unlock and do
+// not change the scratch animation.
+canvas.addEventListener('touchstart',e=>{
+  // Some Android Chrome versions expose the first finger contact as a
+  // touchstart before pointerdown. Keep play() directly inside this gesture.
+  startMusicFromGesture();
+},{passive:false});
+canvas.addEventListener('touchend',()=>{
+  // Fallback for browsers that only permit media after touch release.
+  startMusicFromGesture();
+},{passive:false});
+setup();addEventListener('resize',()=>{if(!done)setup()});
+</script>
+
+<script>
+(function(){
+  const btn=document.getElementById('blessingBtn');
+  if(btn){
+    btn.addEventListener('click',()=>{
+      const name=(document.getElementById('blessingName').value||'A loved one').trim();
+      const msg=(document.getElementById('blessingMessage').value||'').trim();
+      const out=document.getElementById('blessingThanks');
+      const social=document.getElementById('blessingSocial');
+      const wa=document.getElementById('whatsappBlessing');
+      if(!msg){out.textContent='Please write a little blessing first. ♥';social.hidden=true;return;}
+      const phone='917798070864';
+      const text='Wedding Blessing for Shubham & Ashwini%0A%0AName: '+encodeURIComponent(name)+'%0ABlessing: '+encodeURIComponent(msg);
+      wa.href='https://wa.me/'+phone+'?text='+text;
+      out.textContent='Thank you, '+name+' ♥ Tap WhatsApp to send your blessing.';
+      social.hidden=false;
+    });
+  }
+})();
+</script>
+
+<script id="celebration-flower-animation">
+(function(){
+  const section=document.getElementById('celebrations');
+  const field=document.getElementById('eventFlowerField');
+  if(!section||!field)return;
+  const symbols=[
+    // Extra white + yellow/gold flowers for the Haldi mood, with pink/red hearts mixed in.
+    ['✽','#ffffff',false],['❀','#fffdf2',false],['✾','#fff7b8',false],['✿','#ffe58a',false],
+    ['❀','#ffd36f',false],['✽','#fffaf0',false],['✿','#fff1a8',false],['❀','#ffffff',false],
+    ['✿','#ffe8f1',false],['✾','#ffb7cf',false],['♥','#ff6f91',true],['♥','#e84d67',true],
+    ['♡','#ffb3c7',true],['✽','#f8c9dc',false]
+  ];
+  const count=window.innerWidth<600?34:46;
+  for(let i=0;i<count;i++){
+    const item=symbols[Math.floor(Math.random()*symbols.length)];
+    const el=document.createElement('span');
+    el.className='event-flower'+(item[2]?' heart':'');
+    el.textContent=item[0];
+    el.style.setProperty('--x',(Math.random()*100)+'%');
+    el.style.setProperty('--s',(18+Math.random()*18)+'px');
+    el.style.setProperty('--fs',(16+Math.random()*18)+'px');
+    el.style.setProperty('--c',item[1]);
+    // Slightly faster than before so the Haldi flowers feel lively, without becoming chaotic.
+    el.style.setProperty('--d',(3.6+Math.random()*3.2)+'s');
+    el.style.setProperty('--delay',(Math.random()*1.7)+'s');
+    el.style.setProperty('--drift',(-80+Math.random()*160)+'px');
+    field.appendChild(el);
+  }
+  let played=false;
+  function startFlowers(){if(played)return;played=true;section.classList.add('flowers-active');}
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting&&entry.intersectionRatio>=0.18){startFlowers();observer.disconnect();}
+      });
+    },{threshold:[0.18]});
+    observer.observe(section);
+  }else startFlowers();
+})();
+</script>
+
+</body>
+</html>

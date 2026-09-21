@@ -1,0 +1,19 @@
+MOBILE AUDIO FIX - FINAL VERSION
+
+The first finger press on the golden scratch now calls the SAME HTML5 audio
+play() synchronously inside the pointerdown user gesture, before the scratch
+calculation and before the 20% finish animation.
+
+At 20% scratch the already-playing audio is simply raised from near-zero volume
+to the normal wedding-music volume.
+
+This is designed around mobile autoplay/user-gesture rules. The music icon
+remains only as a manual fallback/control if a browser or user setting blocks
+audio playback entirely.
+
+IMPORTANT TEST:
+1. Upload this ZIP as a new Vercel deployment.
+2. Open the deployment directly in Chrome mobile (not an old cached tab).
+3. Touch and scratch the golden panel.
+4. Music should already be unlocked by the first finger press and become audible
+   automatically when the scratch reaches 20%.
