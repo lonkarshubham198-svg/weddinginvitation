@@ -64,7 +64,7 @@ audio{display:none}
   border:1px solid rgba(255,223,151,.58);box-shadow:0 28px 80px rgba(0,0,0,.32);touch-action:none;user-select:none;-webkit-user-select:none
 }
 .scratch .reveal{z-index:1}
-.scratch canvas{z-index:2;pointer-events:auto;touch-action:none}
+.scratch canvas{z-index:2;pointer-events:auto;touch-action:none;background:linear-gradient(135deg,#b9822b 0%,#f3d58b 23%,#c5943d 52%,#f3d77f 78%,#a97226 100%)}
 .scratch .shine{z-index:3}
 .reveal{
   position:absolute;inset:0;display:grid;place-content:center;text-align:center;
@@ -636,7 +636,7 @@ const canvas=document.getElementById('scratchCanvas');
 const box=document.getElementById('scratch');
 const prog=document.getElementById('progress');
 const ctx=canvas.getContext('2d',{willReadFrequently:true});
-let active=false,done=false,last=0;
+let active=false,done=false,last=0,scratchDistance=0,lastPoint=null;
 
 function setup(){
   const r=box.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
@@ -654,8 +654,10 @@ function setup(){
 function pt(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function scratch(e){
   if(done)return;e.preventDefault();let p=pt(e);
-  ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(p.x,p.y,27,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.arc(p.x+(Math.random()*10-5),p.y+(Math.random()*10-5),15,0,Math.PI*2);ctx.fill();
+  if(lastPoint){const dx=p.x-lastPoint.x,dy=p.y-lastPoint.y;scratchDistance+=Math.hypot(dx,dy);}
+  lastPoint=p;
+  ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(p.x,p.y,30,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(p.x+(Math.random()*10-5),p.y+(Math.random()*10-5),17,0,Math.PI*2);ctx.fill();
   check();
 }
 function check(){
@@ -667,7 +669,7 @@ function check(){
   for(let i=3;i<data.length;i+=16){total++;if(data[i]<100)gone++;}
   const pct=Math.min(100,Math.round(gone/Math.max(1,total)*100));
   prog.style.width=pct+'%';
-  if(pct>=12)finish();
+  if(pct>=8 || scratchDistance>=260)finish();
 }
 let audioStarted=false;
 
@@ -762,14 +764,14 @@ function showScrollGuide(){
 }
 canvas.addEventListener('pointerdown',e=>{
   e.preventDefault();
-  active=true;
+  active=true;lastPoint=null;
   try{canvas.setPointerCapture(e.pointerId);}catch(err){}
   // Directly start the real song from the user's finger gesture.
   startMusicFromGesture();
   scratch(e);
 },{passive:false});
 canvas.addEventListener('pointermove',e=>{if(active)scratch(e)},{passive:false});
-function stopScratching(){active=false;}
+function stopScratching(){active=false;lastPoint=null;check();if(scratchDistance>=260)finish();}
 canvas.addEventListener('pointerup',stopScratching);
 canvas.addEventListener('pointercancel',stopScratching);
 canvas.addEventListener('lostpointercapture',stopScratching);
