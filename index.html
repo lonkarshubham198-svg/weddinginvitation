@@ -204,10 +204,11 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 }
 .video-placeholder[hidden]{display:none}
 .video-placeholder.has-video{min-height:0;aspect-ratio:16/9;padding:0;display:block;overflow:hidden;background:#16060d}
-.video-placeholder iframe{display:none;width:100%;height:100%;min-height:380px;border:0;border-radius:27px}
-.video-placeholder.has-video iframe{display:block;width:100%;height:100%;min-height:0}
-@media(max-width:800px){.video-placeholder iframe{min-height:260px}}
-@media(max-width:560px){.video-placeholder iframe{min-height:220px}}
+.video-placeholder #weddingVideoFrame{display:none;width:100%;height:100%;min-height:380px;border:0;border-radius:27px}
+.video-placeholder.has-video #weddingVideoFrame{display:block;width:100%;height:100%;min-height:0}
+.video-placeholder.has-video #weddingVideoFrame iframe{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:27px}
+@media(max-width:800px){.video-placeholder #weddingVideoFrame{min-height:260px}}
+@media(max-width:560px){.video-placeholder #weddingVideoFrame{min-height:220px}}
 .video-placeholder strong{display:block;font:600 38px Cormorant Garamond,serif}
 .video-placeholder span{display:block;margin-top:5px;color:#f5dfe2}
 .play-ring{
@@ -510,7 +511,7 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
       <button class="play-ring" id="weddingVideoPlay" type="button" aria-label="Play Shubham and Ashwini wedding teaser" title="Play wedding teaser">▶</button>
       <div id="videoComingSoonText"><strong>Wedding Teaser</strong><span>Tap the glowing play button to watch</span></div>
       <button class="music-return" id="weddingMusicReturn" type="button" hidden>♪ Stop video & play wedding song</button>
-      <iframe id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser"></div>
     </div>
   </div>
 </section>
@@ -667,31 +668,17 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
   const shell=document.getElementById('weddingVideoShell');
   const playButton=document.getElementById('weddingVideoPlay');
   const label=document.getElementById('videoComingSoonText');
-  const frame=document.getElementById('weddingVideoFrame');
+  const playerContainer=document.getElementById('weddingVideoFrame');
   const returnButton=document.getElementById('weddingMusicReturn');
   const audio=document.getElementById('bgMusic');
   const musicBtn=document.getElementById('musicBtn');
   const rawTime=url.searchParams.get('t')||'0';
-  const parsedTime=rawTime.match(/^(\\d+)/);
+  const parsedTime=rawTime.match(/^(\d+)/);
   const startTime=parsedTime?Number(parsedTime[1]):0;
   let player=null;
-  let apiReady=false;
+  let apiReady=!!(window.YT&&window.YT.Player);
   let pendingVideoStart=false;
 
-  function loadYouTubeAPI(){
-    if(window.YT&&window.YT.Player){apiReady=true;return;}
-    if(document.getElementById('youtube-iframe-api'))return;
-    const tag=document.createElement('script');
-    tag.id='youtube-iframe-api';
-    tag.src='https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-    const previous=window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady=function(){
-      if(typeof previous==='function')previous();
-      apiReady=true;
-      if(pendingVideoStart)createPlayer();
-    };
-  }
   function pauseSong(){
     audio.pause();
     musicBtn.textContent='♪';
@@ -706,9 +693,9 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
     musicBtn.classList.add('playing');
   }
   function createPlayer(){
-    if(!apiReady||!pendingVideoStart)return;
+    if(!apiReady||!pendingVideoStart||player)return;
     pendingVideoStart=false;
-    player=new YT.Player(frame,{
+    player=new YT.Player(playerContainer,{
       videoId:videoId,
       playerVars:{autoplay:1,playsinline:1,rel:0,start:startTime,controls:1},
       events:{
@@ -719,23 +706,41 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
           }else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){
             resumeSong();
           }
+        },
+        onError:function(event){
+          console.error('Wedding teaser YouTube player error:',event.data);
+          resumeSong();
         }
       }
     });
+  }
+  function loadYouTubeAPI(){
+    if(apiReady){createPlayer();return;}
+    const previous=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){
+      if(typeof previous==='function')previous();
+      apiReady=!!(window.YT&&window.YT.Player);
+      createPlayer();
+    };
+    if(!document.getElementById('youtube-iframe-api')){
+      const tag=document.createElement('script');
+      tag.id='youtube-iframe-api';
+      tag.src='https://www.youtube.com/iframe_api';
+      tag.onerror=function(){console.error('Could not load the YouTube player API.');resumeSong();};
+      document.head.appendChild(tag);
+    }
   }
   function stopVideoAndRestore(){
     if(player){
       try{player.stopVideo();player.destroy();}catch(e){}
       player=null;
     }
-    frame.removeAttribute('src');
     shell.classList.remove('has-video');
     playButton.hidden=false;
     label.hidden=false;
     returnButton.hidden=true;
   }
   window.stopWeddingVideoAndRestore=stopVideoAndRestore;
-  loadYouTubeAPI();
 
   playButton.addEventListener('click',()=>{
     if(shell.classList.contains('has-video'))return;
@@ -745,7 +750,7 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
     label.hidden=true;
     returnButton.hidden=false;
     pendingVideoStart=true;
-    if(apiReady)createPlayer();
+    loadYouTubeAPI();
   });
   returnButton.addEventListener('click',()=>{
     stopVideoAndRestore();
