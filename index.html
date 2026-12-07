@@ -61,8 +61,11 @@ audio{display:none}
 
 .scratch{
   width:min(100%,460px);height:235px;margin:auto;position:relative;border-radius:28px;overflow:hidden;
-  border:1px solid rgba(255,223,151,.58);box-shadow:0 28px 80px rgba(0,0,0,.32);touch-action:none
+  border:1px solid rgba(255,223,151,.58);box-shadow:0 28px 80px rgba(0,0,0,.32);touch-action:none;user-select:none;-webkit-user-select:none
 }
+.scratch .reveal{z-index:1}
+.scratch canvas{z-index:2;pointer-events:auto;touch-action:none}
+.scratch .shine{z-index:3}
 .reveal{
   position:absolute;inset:0;display:grid;place-content:center;text-align:center;
   background:
@@ -656,12 +659,15 @@ function scratch(e){
   check();
 }
 function check(){
-  if(Date.now()-last<130)return;last=Date.now();
+  if(Date.now()-last<70)return;last=Date.now();
+  // Sample the canvas alpha channel more densely so short strokes register
+  // consistently across high-DPI phones and desktop displays.
   const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
   let gone=0,total=0;
-  for(let i=3;i<data.length;i+=40){total++;if(data[i]<70)gone++}
-  let pct=Math.min(100,Math.round(gone/total*100));prog.style.width=pct+'%';
-  if(pct>=20)finish();
+  for(let i=3;i<data.length;i+=16){total++;if(data[i]<100)gone++;}
+  const pct=Math.min(100,Math.round(gone/Math.max(1,total)*100));
+  prog.style.width=pct+'%';
+  if(pct>=12)finish();
 }
 let audioStarted=false;
 
@@ -755,13 +761,18 @@ function showScrollGuide(){
   setTimeout(()=>scrollGuide.classList.add('show'),900);
 }
 canvas.addEventListener('pointerdown',e=>{
+  e.preventDefault();
   active=true;
+  try{canvas.setPointerCapture(e.pointerId);}catch(err){}
   // Directly start the real song from the user's finger gesture.
   startMusicFromGesture();
   scratch(e);
 },{passive:false});
 canvas.addEventListener('pointermove',e=>{if(active)scratch(e)},{passive:false});
-window.addEventListener('pointerup',()=>active=false);
+function stopScratching(){active=false;}
+canvas.addEventListener('pointerup',stopScratching);
+canvas.addEventListener('pointercancel',stopScratching);
+canvas.addEventListener('lostpointercapture',stopScratching);
 
 // Extra mobile compatibility: some WebKit builds recognize touchstart/touchend
 // differently from pointer events. These only run the one-time unlock and do
