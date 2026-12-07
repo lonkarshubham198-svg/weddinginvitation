@@ -275,10 +275,39 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 .events .lead{color:#d9c0c2 !important;max-width:760px}
 .celebration-grid{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:24px;
   margin:42px auto 0;
   align-items:stretch;
+}
+.gondhal-card{
+  border-color:rgba(242,183,73,.82);
+  box-shadow:0 20px 55px rgba(194,105,22,.2),inset 0 0 0 1px rgba(255,222,143,.12)
+}
+.gondhal-art{
+  aspect-ratio:1.56 / 1;min-height:190px;position:relative;overflow:hidden;display:grid;place-items:center;
+  text-align:center;color:#fff5d8;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(255,218,119,.26),transparent 35%),
+    repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,221,139,.12) 0deg 8deg,transparent 8deg 16deg),
+    linear-gradient(135deg,#6e1d17,#b74718 48%,#54101e)
+}
+.gondhal-art:before,.gondhal-art:after{
+  content:"✺";position:absolute;color:#ffd878;font-size:clamp(54px,8vw,94px);opacity:.72;
+  text-shadow:0 0 24px rgba(255,210,102,.35)
+}
+.gondhal-art:before{left:8%;top:9%}
+.gondhal-art:after{right:8%;bottom:4%}
+.gondhal-art-inner{position:relative;z-index:1;padding:18px}
+.gondhal-art-inner .devanagari{display:block;font:500 clamp(27px,4vw,42px) Cormorant Garamond,serif;color:#ffe3a0;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.gondhal-art-inner .gondhal-sub{display:block;margin-top:8px;font:600 10px Inter,sans-serif;letter-spacing:.25em;color:#fff2d3}
+.gondhal-card .celebration-body{background:linear-gradient(180deg,#32100e,#18070c)}
+.gondhal-card .celebration-date,.gondhal-card .celebration-icon{color:#ffd36f}
+.gondhal-card .celebration-body h3{color:#ffe6ad}
+.gondhal-card .celebration-copy,.gondhal-card .celebration-location{color:#e4c4a0}
+@media(max-width:980px){
+  .celebration-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .celebration-card:last-child{grid-column:auto;max-width:none;width:100%;justify-self:stretch}
 }
 .celebration-card{
   min-width:0;
@@ -490,6 +519,23 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
     <p class="lead" style="color:#e4cfd0">A few beautiful moments before we begin our forever.</p>
 
     <div class="celebration-grid">
+      <article class="celebration-card gondhal-card">
+        <div class="gondhal-art" role="img" aria-label="Traditional Maharashtrian Gondhal-inspired saffron and gold design">
+          <div class="gondhal-art-inner">
+            <span class="devanagari">श्री देवीचा गोंधळ</span>
+            <span class="gondhal-sub">परंपरा · भक्ती · मंगलमय सोहळा</span>
+          </div>
+        </div>
+        <div class="celebration-body">
+          <div class="celebration-date">WEDNESDAY · 27<br>JANUARY 2027</div>
+          <div class="celebration-icon" aria-hidden="true">✺</div>
+          <h3>Gondhal &amp; Mehendi</h3>
+          <div class="celebration-copy">देवीच्या गोंधळाचा मंगलमय जागर, मेहंदीच्या रंगात रंगलेले आनंदाचे क्षण</div>
+          <div class="celebration-rule"></div>
+          <div class="celebration-location">A traditional Maharashtrian celebration</div>
+        </div>
+      </article>
+
       <article class="celebration-card">
         <div class="celebration-photo">
           <img src="assets/haldi-reference.jpg" alt="Haldi celebration details">
