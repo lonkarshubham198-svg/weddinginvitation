@@ -242,11 +242,14 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
   max-width:680px;margin:32px auto 0;padding:28px;border-radius:26px;background:#fff;
   border:1px solid rgba(217,170,80,.34);box-shadow:0 16px 40px rgba(91,32,51,.08)
 }
-.blessing-box input,.blessing-box textarea{
-  width:100%;border:1px solid #ead7d4;border-radius:14px;padding:13px 15px;margin-bottom:12px;
+.blessing-label{display:block;text-align:left;margin:0 0 9px;color:#7c173b;font:600 13px Inter,sans-serif}
+.blessing-box input,.blessing-box textarea,.blessing-type{
+  display:block;width:100%;border:1px solid #ead7d4;border-radius:14px;padding:13px 15px;margin-bottom:12px;
   font:15px Inter,sans-serif;background:#fffaf7;color:#39252d;outline:none
 }
-.blessing-box textarea{resize:vertical}
+.blessing-box input:focus,.blessing-box textarea:focus,.blessing-type:focus{border-color:#bd8c43;box-shadow:0 0 0 3px rgba(217,170,80,.13)}
+.blessing-box textarea{resize:vertical;min-height:130px}
+.blessing-type{cursor:pointer}
 .blessing-box button{
   border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#7c173b,#b8325a);
   color:white;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(124,23,59,.18)
@@ -616,15 +619,26 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 <section class="section blessings">
   <div class="inner">
     <div class="kicker">With love from everyone</div>
-    <h2>Your Blessings</h2>
-    <p class="lead">Leave a message, a blessing or a little note for Shubham & Ashwini. This will become a beautiful collection of wishes to keep forever.</p>
+    <h2>Your Blessings 💛</h2>
+    <p class="lead">A little message becomes a memory forever.</p>
     <div class="blessing-box">
-      <input id="blessingName" type="text" placeholder="Your name">
-      <textarea id="blessingMessage" rows="4" placeholder="Write your blessing..."></textarea>
+      <label class="blessing-label" for="blessingType">Choose your message type</label>
+      <select id="blessingType" class="blessing-type">
+        <option value="">Choose a message type (optional)</option>
+        <option value="🙏 Blessing">🙏 Blessing</option>
+        <option value="🎉 Congratulations">🎉 Congratulations</option>
+        <option value="❤️ Love Note">❤️ Love Note</option>
+        <option value="😄 Funny Message">😄 Funny Message</option>
+        <option value="📸 Memory">📸 Memory</option>
+        <option value="🌸 शुभेच्छा">🌸 शुभेच्छा</option>
+        <option value="✨ Other">✨ Other</option>
+      </select>
+      <input id="blessingName" type="text" placeholder="Your name (optional)" maxlength="80">
+      <textarea id="blessingMessage" rows="5" maxlength="2000" placeholder="Wishing you both a lifetime of love, happiness and togetherness!"></textarea>
       <button id="blessingBtn" type="button">Send Blessing ♥</button>
       <div id="blessingThanks" class="blessing-thanks" aria-live="polite"></div>
       <div id="blessingSocial" class="blessing-social" hidden>
-        <div class="blessing-social-title">Your blessing is ready to send 💛</div>
+        <div class="blessing-social-title">Your message is ready to send 💛</div>
         <div class="blessing-social-actions">
           <a id="whatsappBlessing" class="social-btn whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">💬 Send on WhatsApp</a>
           <a class="social-btn instagram-btn" href="https://www.instagram.com/lonkar_shubham19/" target="_blank" rel="noopener noreferrer">📷 Instagram · @lonkar_shubham19</a>
@@ -974,16 +988,17 @@ setup();addEventListener('resize',()=>{if(!done)setup()});
   const btn=document.getElementById('blessingBtn');
   if(btn){
     btn.addEventListener('click',()=>{
-      const name=(document.getElementById('blessingName').value||'A loved one').trim();
+      const name=(document.getElementById('blessingName').value||'A loved one').trim()||'A loved one';
+      const type=(document.getElementById('blessingType').value||'Not selected').trim();
       const msg=(document.getElementById('blessingMessage').value||'').trim();
       const out=document.getElementById('blessingThanks');
       const social=document.getElementById('blessingSocial');
       const wa=document.getElementById('whatsappBlessing');
-      if(!msg){out.textContent='Please write a little blessing first. ♥';social.hidden=true;return;}
+      if(!msg){out.textContent='Please write a little message first. ♥';social.hidden=true;return;}
       const phone='917798070864';
-      const text='Wedding Blessing for Shubham & Ashwini%0A%0AName: '+encodeURIComponent(name)+'%0ABlessing: '+encodeURIComponent(msg);
+      const text='Wedding Message for Shubham & Ashwini%0A%0AType: '+encodeURIComponent(type)+'%0AName: '+encodeURIComponent(name)+'%0AMessage: '+encodeURIComponent(msg);
       wa.href='https://wa.me/'+phone+'?text='+text;
-      out.textContent='Thank you, '+name+' ♥ Tap WhatsApp to send your blessing.';
+      out.textContent='Thank you, '+name+' ♥ Your message is ready. Tap WhatsApp to send it.';
       social.hidden=false;
     });
   }
