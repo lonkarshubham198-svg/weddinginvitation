@@ -588,7 +588,7 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 <script>
 // Add the YouTube watch/share link here when the wedding teaser is uploaded.
 // Supports youtube.com/watch, youtu.be, youtube.com/shorts and embed links.
-const WEDDING_VIDEO_URL = '';
+const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
 (function setupWeddingVideo(){
   if(!WEDDING_VIDEO_URL.trim()) return; // Keep the elegant coming-soon panel until a link is added.
   let videoId='';
@@ -605,7 +605,8 @@ const WEDDING_VIDEO_URL = '';
   document.getElementById('videoComingSoonIcon').hidden=true;
   document.getElementById('videoComingSoonText').hidden=true;
   shell.classList.add('has-video');
-  frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?rel=0';
+  const startTime=Number(new URL(WEDDING_VIDEO_URL).searchParams.get('t')||0);
+  frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?rel=0'+(Number.isFinite(startTime)&&startTime>0?'&start='+Math.floor(startTime):'');
 })();
 
 const audio=document.getElementById('bgMusic');
