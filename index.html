@@ -129,6 +129,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .count div{padding:22px 10px;border:1px solid rgba(217,170,80,.42);background:white;border-radius:18px}
 .count strong{display:block;font:600 48px Cormorant Garamond,serif;color:var(--wine)}
 .count span{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#7f6972}
+.ceremony-time-note{margin:-12px auto 0;color:#7c173b;font:500 15px/1.6 Inter,sans-serif;letter-spacing:.03em}
+.ceremony-time-note strong{color:#a87928;font-weight:700}
+
 .story{background:#fff1ec}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:35px}
 .card{background:white;padding:26px 20px;border-radius:22px;box-shadow:0 14px 36px rgba(91,32,51,.08);border:1px solid rgba(217,170,80,.28)}
@@ -467,6 +470,7 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
       <div><strong id="minutes">00</strong><span>Minutes</span></div>
       <div><strong id="seconds">00</strong><span>Seconds</span></div>
     </div>
+    <p class="ceremony-time-note">The wedding ceremony begins at <strong>12:15 PM</strong> · Friday, 29 January 2027</p>
   </div>
 </section>
 
@@ -505,7 +509,7 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
     <div class="video-placeholder" id="weddingVideoShell">
       <button class="play-ring" id="weddingVideoPlay" type="button" aria-label="Play Shubham and Ashwini wedding teaser" title="Play wedding teaser">▶</button>
       <div id="videoComingSoonText"><strong>Wedding Teaser</strong><span>Tap the glowing play button to watch</span></div>
-      <button class="music-return" id="weddingMusicReturn" type="button" hidden>♪ Back to wedding music</button>
+      <button class="music-return" id="weddingMusicReturn" type="button" hidden>♪ Stop video & play wedding song</button>
       <iframe id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
@@ -698,11 +702,40 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
 const audio=document.getElementById('bgMusic');
 const musicBtn=document.getElementById('musicBtn');
 musicBtn.addEventListener('click',async()=>{
-  if(audio.paused){try{await audio.play();musicBtn.textContent='❚❚';musicBtn.classList.add('playing')}catch(e){}}
-  else{audio.pause();musicBtn.textContent='♪';musicBtn.classList.remove('playing')}
+  const videoShell=document.getElementById('weddingVideoShell');
+  const videoFrame=document.getElementById('weddingVideoFrame');
+  const videoPlay=document.getElementById('weddingVideoPlay');
+  const videoLabel=document.getElementById('videoComingSoonText');
+  const returnButton=document.getElementById('weddingMusicReturn');
+
+  // The floating music button is also the guest's shortcut back to the
+  // uploaded wedding song. Stop the teaser first if it is still open.
+  if(videoShell && videoShell.classList.contains('has-video')){
+    videoFrame.src='';
+    videoShell.classList.remove('has-video');
+    videoPlay.hidden=false;
+    videoLabel.hidden=false;
+    returnButton.hidden=true;
+    audio.pause();
+    audio.currentTime=0;
+  }
+
+  if(audio.paused){
+    try{
+      audio.muted=false;
+      audio.volume=.82;
+      await audio.play();
+      musicBtn.textContent='❚❚';
+      musicBtn.classList.add('playing');
+    }catch(e){}
+  }else{
+    audio.pause();
+    musicBtn.textContent='♪';
+    musicBtn.classList.remove('playing');
+  }
 });
 
-const wedding=new Date('2027-01-29T00:00:00+05:30');
+const wedding=new Date('2027-01-29T12:15:00+05:30');
 function tick(){
   let n=Math.max(0,wedding-new Date());
   let d=Math.floor(n/86400000);n%=86400000;
