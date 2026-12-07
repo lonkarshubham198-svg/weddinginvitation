@@ -657,7 +657,8 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 </main>
 
 <script>
-// The teaser plays inside this section. Background music pauses while it plays.
+// The teaser video and wedding song are mutually exclusive.
+// Playing the video pauses the song. Pausing or ending the video resumes the song.
 const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
 (function setupWeddingVideo(){
   const url=new URL(WEDDING_VIDEO_URL);
@@ -673,29 +674,82 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
   const rawTime=url.searchParams.get('t')||'0';
   const parsedTime=rawTime.match(/^(\\d+)/);
   const startTime=parsedTime?Number(parsedTime[1]):0;
-  playButton.addEventListener('click',()=>{
-    if(shell.classList.contains('has-video')) return;
+  let player=null;
+  let apiReady=false;
+  let pendingVideoStart=false;
+
+  function loadYouTubeAPI(){
+    if(window.YT&&window.YT.Player){apiReady=true;return;}
+    if(document.getElementById('youtube-iframe-api'))return;
+    const tag=document.createElement('script');
+    tag.id='youtube-iframe-api';
+    tag.src='https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+    const previous=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){
+      if(typeof previous==='function')previous();
+      apiReady=true;
+      if(pendingVideoStart)createPlayer();
+    };
+  }
+  function pauseSong(){
     audio.pause();
     musicBtn.textContent='♪';
     musicBtn.classList.remove('playing');
-    shell.classList.add('has-video');
-    playButton.hidden=true;
-    label.hidden=true;
-    returnButton.hidden=false;
-    // YouTube's privacy-enhanced player; some YouTube attribution may still appear.
-    frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&playsinline=1&rel=0&start='+startTime+'&controls=1';
-  });
-  returnButton.addEventListener('click',()=>{
-    frame.src='';
-    shell.classList.remove('has-video');
-    playButton.hidden=false;
-    label.hidden=false;
-    returnButton.hidden=true;
+  }
+  function resumeSong(){
+    audio.muted=false;
     audio.volume=.82;
     const p=audio.play();
     if(p&&typeof p.catch==='function')p.catch(()=>{});
     musicBtn.textContent='❚❚';
     musicBtn.classList.add('playing');
+  }
+  function createPlayer(){
+    if(!apiReady||!pendingVideoStart)return;
+    pendingVideoStart=false;
+    player=new YT.Player(frame,{
+      videoId:videoId,
+      playerVars:{autoplay:1,playsinline:1,rel:0,start:startTime,controls:1},
+      events:{
+        onReady:function(event){event.target.playVideo();},
+        onStateChange:function(event){
+          if(event.data===YT.PlayerState.PLAYING){
+            pauseSong();
+          }else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){
+            resumeSong();
+          }
+        }
+      }
+    });
+  }
+  function stopVideoAndRestore(){
+    if(player){
+      try{player.stopVideo();player.destroy();}catch(e){}
+      player=null;
+    }
+    frame.removeAttribute('src');
+    shell.classList.remove('has-video');
+    playButton.hidden=false;
+    label.hidden=false;
+    returnButton.hidden=true;
+  }
+  window.stopWeddingVideoAndRestore=stopVideoAndRestore;
+  loadYouTubeAPI();
+
+  playButton.addEventListener('click',()=>{
+    if(shell.classList.contains('has-video'))return;
+    pauseSong();
+    shell.classList.add('has-video');
+    playButton.hidden=true;
+    label.hidden=true;
+    returnButton.hidden=false;
+    pendingVideoStart=true;
+    if(apiReady)createPlayer();
+  });
+  returnButton.addEventListener('click',()=>{
+    stopVideoAndRestore();
+    resumeSong();
   });
 })();
 
@@ -711,11 +765,14 @@ musicBtn.addEventListener('click',async()=>{
   // The floating music button is also the guest's shortcut back to the
   // uploaded wedding song. Stop the teaser first if it is still open.
   if(videoShell && videoShell.classList.contains('has-video')){
-    videoFrame.src='';
-    videoShell.classList.remove('has-video');
-    videoPlay.hidden=false;
-    videoLabel.hidden=false;
-    returnButton.hidden=true;
+    if(window.stopWeddingVideoAndRestore)window.stopWeddingVideoAndRestore();
+    else{
+      videoFrame.src='';
+      videoShell.classList.remove('has-video');
+      videoPlay.hidden=false;
+      videoLabel.hidden=false;
+      returnButton.hidden=true;
+    }
     audio.pause();
     audio.currentTime=0;
   }
