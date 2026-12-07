@@ -209,8 +209,12 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 .video-placeholder span{display:block;margin-top:5px;color:#f5dfe2}
 .play-ring{
   width:78px;height:78px;border:2px solid #f2d58e;border-radius:50%;display:grid;place-items:center;
-  color:#f2d58e;font-size:25px;padding-left:4px;box-shadow:0 0 35px rgba(242,213,142,.2)
+  color:#f2d58e;font-size:25px;padding-left:4px;box-shadow:0 0 35px rgba(242,213,142,.2);
+  background:transparent;cursor:pointer;transition:transform .2s ease,background .2s ease
 }
+.play-ring:hover{transform:scale(1.08);background:rgba(242,213,142,.12)}
+.play-ring:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.play-ring[hidden]{display:none}
 .story-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
 .story-step{position:relative;background:#fff;border-radius:24px;padding:28px 22px;text-align:left;border:1px solid rgba(217,170,80,.28)}
 .story-number{font:600 13px Inter,sans-serif;letter-spacing:.15em;color:#b48739}
@@ -457,8 +461,8 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
     <h2>Wedding Teaser</h2>
     <p class="lead">The cinematic wedding teaser will live here. Upload your video later and it can become a full-screen, elegant video experience.</p>
     <div class="video-placeholder" id="weddingVideoShell">
-      <div class="play-ring" id="videoComingSoonIcon">▶</div>
-      <div id="videoComingSoonText"><strong>Wedding Teaser</strong><span>Video coming soon</span></div>
+      <button class="play-ring" id="weddingVideoPlay" type="button" aria-label="Play Shubham and Ashwini wedding teaser">▶</button>
+      <div id="videoComingSoonText"><strong>Wedding Teaser</strong><span>Click play to watch the wedding teaser</span></div>
       <iframe id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
@@ -589,27 +593,26 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 </main>
 
 <script>
-// Add the YouTube watch/share link here when the wedding teaser is uploaded.
-// Supports youtube.com/watch, youtu.be, youtube.com/shorts and embed links.
-const WEDDING_VIDEO_URL = ''; // Paste the YouTube video link here when it is ready.
+// The teaser opens and plays inline in this section after one tap.
+const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
 (function setupWeddingVideo(){
-  if(!WEDDING_VIDEO_URL.trim()) return; // Keep the elegant coming-soon panel until a link is added.
-  let videoId='';
-  try{
-    const url=new URL(WEDDING_VIDEO_URL);
-    if(url.hostname==='youtu.be') videoId=url.pathname.split('/').filter(Boolean)[0]||'';
-    else if(url.hostname.endsWith('youtube.com')||url.hostname.endsWith('youtube-nocookie.com')){
-      videoId=url.searchParams.get('v')||url.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]||'';
-    }
-  }catch(e){return;}
+  const url=new URL(WEDDING_VIDEO_URL);
+  const videoId=url.searchParams.get('v')||'';
   if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return;
   const shell=document.getElementById('weddingVideoShell');
+  const playButton=document.getElementById('weddingVideoPlay');
+  const label=document.getElementById('videoComingSoonText');
   const frame=document.getElementById('weddingVideoFrame');
-  document.getElementById('videoComingSoonIcon').hidden=true;
-  document.getElementById('videoComingSoonText').hidden=true;
-  shell.classList.add('has-video');
-  const startTime=Number(new URL(WEDDING_VIDEO_URL).searchParams.get('t')||0);
-  frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?playsinline=1&rel=0'+(Number.isFinite(startTime)&&startTime>0?'&start='+Math.floor(startTime):'');
+  const rawTime=url.searchParams.get('t')||'0';
+  const parsedTime=rawTime.match(/^(\\d+)/);
+  const startTime=parsedTime?Number(parsedTime[1]):0;
+  playButton.addEventListener('click',()=>{
+    if(shell.classList.contains('has-video')) return;
+    shell.classList.add('has-video');
+    playButton.hidden=true;
+    label.hidden=true;
+    frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&playsinline=1&rel=0&start='+startTime;
+  });
 })();
 
 const audio=document.getElementById('bgMusic');
