@@ -591,7 +591,7 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 <script>
 // Add the YouTube watch/share link here when the wedding teaser is uploaded.
 // Supports youtube.com/watch, youtu.be, youtube.com/shorts and embed links.
-const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
+const WEDDING_VIDEO_URL = ''; // Paste the YouTube video link here when it is ready.
 (function setupWeddingVideo(){
   if(!WEDDING_VIDEO_URL.trim()) return; // Keep the elegant coming-soon panel until a link is added.
   let videoId='';
@@ -599,7 +599,7 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
     const url=new URL(WEDDING_VIDEO_URL);
     if(url.hostname==='youtu.be') videoId=url.pathname.split('/').filter(Boolean)[0]||'';
     else if(url.hostname.endsWith('youtube.com')||url.hostname.endsWith('youtube-nocookie.com')){
-      videoId=url.searchParams.get('v')||url.pathname.match(/\\/(?:embed|shorts)\\/([^/?]+)/)?.[1]||'';
+      videoId=url.searchParams.get('v')||url.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]||'';
     }
   }catch(e){return;}
   if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return;
@@ -609,7 +609,7 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
   document.getElementById('videoComingSoonText').hidden=true;
   shell.classList.add('has-video');
   const startTime=Number(new URL(WEDDING_VIDEO_URL).searchParams.get('t')||0);
-  frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?rel=0'+(Number.isFinite(startTime)&&startTime>0?'&start='+Math.floor(startTime):'');
+  frame.src='https://www.youtube-nocookie.com/embed/'+videoId+'?playsinline=1&rel=0'+(Number.isFinite(startTime)&&startTime>0?'&start='+Math.floor(startTime):'');
 })();
 
 const audio=document.getElementById('bgMusic');
