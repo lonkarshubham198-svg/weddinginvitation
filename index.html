@@ -865,6 +865,7 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
   box-shadow:0 22px 80px rgba(0,0,0,.35);border-radius:46% 46% 12px 12px / 20% 20% 12px 12px;
 }
 .intro.gate-stage.door-open .gate-reveal-photo{opacity:1;transform:scale(1)}
+.intro.gate-stage.leaving-welcome .gate-reveal-photo{opacity:0;transform:scale(1.035);transition:opacity .7s ease,transform .9s ease}
 .intro.gate-stage.door-open .gate-frame{opacity:.18;z-index:4}
 .intro.gate-stage.door-open .door{z-index:6}
 .welcome-card{overflow:hidden}
@@ -1083,6 +1084,22 @@ a{color:#f0cb87}
 }
 </style>
 
+<style id="automatic-couple-photo-reveal">
+/* A brief portrait interlude replaces the separate welcome/enter screen */
+.gate-reveal-photo{z-index:5}
+.gate-reveal-photo img{
+  width:min(82vw,620px);height:min(76svh,780px);max-height:76svh;
+  object-fit:contain;border:6px solid #e4c58d;
+  outline:1px solid rgba(255,232,184,.75);
+  border-radius:22px;
+  box-shadow:0 26px 90px rgba(0,0,0,.52),0 0 0 12px rgba(90,53,27,.28);
+}
+@media(max-width:560px){
+ .gate-reveal-photo{padding:7vh 6vw}
+ .gate-reveal-photo img{width:88vw;height:70svh;max-height:70svh;object-fit:contain;border-width:4px;border-radius:16px}
+}
+</style>
+
 </head>
 <body class="locked">
 <audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
@@ -1093,7 +1110,7 @@ a{color:#f0cb87}
   <div id="balloons" class="field"></div>
   <div id="hearts" class="field"></div>
   <div id="petals" class="field"></div>
-  <div class="gate-reveal-photo" aria-hidden="true"><img src="assets/DSC_2365.JPG" alt="Shubham and Ashwini together beneath a stone arch"></div>
+  <div class="gate-reveal-photo" aria-hidden="true"><img src="assets/DSC_2184.JPG" alt="Shubham and Ashwini couple photograph"></div>
   <div class="door left"></div><div class="door right"></div>
   <div class="gate-frame" aria-hidden="true"><span class="gate-top">✦</span><span class="gate-side gate-side-left"></span><span class="gate-side gate-side-right"></span><span class="gate-bottom">❧</span></div>
   <div class="rajwada-toran" aria-hidden="true"></div><div class="rajwada-lamp left" aria-hidden="true"></div><div class="rajwada-lamp right" aria-hidden="true"></div>
@@ -1102,20 +1119,7 @@ a{color:#f0cb87}
     <button id="openInvitation" class="gate-open-button" type="button"><span class="gate-finger">↗</span><span>Tap to open</span></button>
     <span class="gate-prompt-note">A beautiful celebration awaits</span>
   </div>
-  <div class="welcome-stage" id="welcomeStage" aria-hidden="true">
-    <div class="welcome-card">
-      <img class="welcome-photo" src="assets/DSC_2365.JPG" alt="Shubham and Ashwini wedding portrait">
-      <div class="welcome-eyebrow">Together with our families</div>
-      <div class="welcome-flourish">❧</div>
-      <div class="welcome-names">Shubham <span>&</span> Ashwini</div>
-      <div class="welcome-rule"><i></i><span>✦</span><i></i></div>
-      <div class="welcome-date-label">REQUEST THE HONOUR OF YOUR PRESENCE</div>
-      <div class="welcome-date">29 <small>·</small> 01 <small>·</small> 2027</div>
-      <div class="welcome-day">FRIDAY · 12:15 IN THE AFTERNOON</div>
-      <img class="welcome-hands" src="assets/DSC_2184.JPG" alt="Shubham and Ashwini holding hands">
-      <button id="enterInvitation" class="enter-invitation" type="button">Enter the invitation <span>→</span></button>
-    </div>
-  </div>
+
 </div>
 
 <main>
@@ -1539,10 +1543,9 @@ function finish(){
   intro.classList.add('door-open');
   setTimeout(()=>{
     document.getElementById('gatePrompt').hidden=true;
-    const welcome=document.getElementById('welcomeStage');
-    welcome.classList.add('show');
-    welcome.setAttribute('aria-hidden','false');
     intro.classList.add('welcome-visible');
+    // Let the couple portrait shine briefly, then enter the invitation automatically.
+    setTimeout(enterInvitation,3000);
   },1250);
 }
 function enterInvitation(){
@@ -1590,7 +1593,6 @@ document.getElementById('openInvitation').addEventListener('click',()=>{
   startMusicFromGesture();
   finish();
 });
-document.getElementById('enterInvitation').addEventListener('click',enterInvitation);
 </script>
 
 <script>
