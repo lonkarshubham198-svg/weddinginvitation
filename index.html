@@ -194,11 +194,9 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 .media-placeholder strong{font:600 30px Cormorant Garamond,serif;color:#7c173b}
 .media-placeholder small{margin-top:8px;color:#806b72}
 .video-placeholder{
-  min-height:380px;max-width:850px;margin:34px auto 0;border-radius:28px;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;
-  background:
-    linear-gradient(rgba(40,7,24,.35),rgba(40,7,24,.72)),
-    radial-gradient(circle at 50% 30%,#b35a76,#35101f);
+  min-height:0;aspect-ratio:16/9;max-width:850px;margin:34px auto 0;border-radius:28px;
+  display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;
+  background:#16060d url("https://img.youtube.com/vi/nv3Y8XI3TT0/hqdefault.jpg") center/cover no-repeat;
   border:1px solid rgba(242,213,142,.45);
   box-shadow:0 25px 60px rgba(0,0,0,.25)
 }
@@ -509,10 +507,9 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
   <div class="inner">
     <div class="kicker">A glimpse of forever</div>
     <h2>Wedding Teaser</h2>
-    <p class="lead">The cinematic wedding teaser will live here. Upload your video later and it can become a full-screen, elegant video experience.</p>
+    <p class="lead">A little glimpse of our special moments.</p>
     <div class="video-placeholder" id="weddingVideoShell">
       <button class="play-ring" id="weddingVideoPlay" type="button" aria-label="Play Shubham and Ashwini wedding teaser" title="Play wedding teaser">▶</button>
-      <div id="videoComingSoonText"><strong>Wedding Teaser</strong><span>Tap the glowing play button to watch</span></div>
       <button class="music-return" id="weddingMusicReturn" type="button" hidden>♪ Stop video & play wedding song</button>
       <div id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser"></div>
     </div>
@@ -674,14 +671,13 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 <script>
 // The teaser video and wedding song are mutually exclusive.
 // Playing the video pauses the song. Pausing or ending the video resumes the song.
-const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
+const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
 (function setupWeddingVideo(){
   const url=new URL(WEDDING_VIDEO_URL);
   const videoId=url.searchParams.get('v')||'';
   if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return;
   const shell=document.getElementById('weddingVideoShell');
   const playButton=document.getElementById('weddingVideoPlay');
-  const label=document.getElementById('videoComingSoonText');
   const playerContainer=document.getElementById('weddingVideoFrame');
   const returnButton=document.getElementById('weddingMusicReturn');
   const audio=document.getElementById('bgMusic');
@@ -751,7 +747,6 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
     }
     shell.classList.remove('has-video');
     playButton.hidden=false;
-    label.hidden=false;
     returnButton.hidden=true;
   }
   window.stopWeddingVideoAndRestore=stopVideoAndRestore;
@@ -761,7 +756,6 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=olURXNm4moI&t=432s';
     pauseSong();
     shell.classList.add('has-video');
     playButton.hidden=true;
-    label.hidden=true;
     returnButton.hidden=false;
     pendingVideoStart=true;
     loadYouTubeAPI();
@@ -778,7 +772,6 @@ musicBtn.addEventListener('click',async()=>{
   const videoShell=document.getElementById('weddingVideoShell');
   const videoFrame=document.getElementById('weddingVideoFrame');
   const videoPlay=document.getElementById('weddingVideoPlay');
-  const videoLabel=document.getElementById('videoComingSoonText');
   const returnButton=document.getElementById('weddingMusicReturn');
 
   // The floating music button is also the guest's shortcut back to the
@@ -789,7 +782,6 @@ musicBtn.addEventListener('click',async()=>{
       videoFrame.src='';
       videoShell.classList.remove('has-video');
       videoPlay.hidden=false;
-      videoLabel.hidden=false;
       returnButton.hidden=true;
     }
     audio.pause();
