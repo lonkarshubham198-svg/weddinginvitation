@@ -1018,6 +1018,26 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
 }
 </style>
 
+
+<style id="gate-tap-guidance">
+/* Clear, affectionate tap cue — confined to the entrance gate */
+.intro.gate-stage .gate-prompt{gap:10px}
+.intro.gate-stage .gate-open-button{position:relative;min-width:224px;min-height:64px;font-size:12px;letter-spacing:.2em;box-shadow:0 12px 38px rgba(0,0,0,.45),0 0 0 5px rgba(242,213,142,.12),0 0 34px rgba(239,207,143,.34),inset 0 1px rgba(255,255,255,.8)}
+.intro.gate-stage .gate-open-button:focus-visible{outline:3px solid #fff4d8;outline-offset:6px}
+.intro.gate-stage .gate-finger{display:inline-block;font-size:25px;transform-origin:50% 80%;animation:gateFingerPoint 1.15s ease-in-out infinite}
+.gate-tap-cue{height:43px;display:flex;align-items:center;justify-content:center;gap:17px;color:#f7d9a2;text-shadow:0 0 15px rgba(255,220,155,.65)}
+.gate-tap-cue span{display:inline-block}
+.cue-hand{font-size:30px;animation:gateHandTap 1.25s ease-in-out infinite}
+.cue-heart{font-size:19px;color:#ffb6ca;animation:gateHeartFloat 2s ease-in-out infinite}
+.cue-flower{font-size:23px;color:#f7d98f;animation:gateFlowerFloat 2.4s ease-in-out infinite}
+.intro.gate-stage .gate-prompt-note{font-size:18px}
+@keyframes gateFingerPoint{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(5px) scale(1.12)}}
+@keyframes gateHandTap{0%,100%{transform:translateY(-3px) scale(1)}45%{transform:translateY(5px) scale(.94)}70%{transform:translateY(-1px) scale(1.04)}}
+@keyframes gateHeartFloat{0%,100%{transform:translateY(3px) rotate(-9deg);opacity:.72}50%{transform:translateY(-7px) rotate(9deg);opacity:1}}
+@keyframes gateFlowerFloat{0%,100%{transform:translateY(-2px) rotate(-12deg)}50%{transform:translateY(5px) rotate(14deg)}}
+@media(max-width:560px){.intro.gate-stage .gate-open-button{min-width:215px;min-height:60px;font-size:11px}.gate-tap-cue{height:39px;gap:15px}}
+@media(prefers-reduced-motion:reduce){.intro.gate-stage .gate-finger,.gate-tap-cue span{animation:none}}
+</style>
 </head>
 <body class="locked">
 <audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
@@ -1034,7 +1054,8 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
   <div class="rajwada-toran" aria-hidden="true"></div><div class="rajwada-lamp left" aria-hidden="true"></div><div class="rajwada-lamp right" aria-hidden="true"></div>
   <div class="gate-prompt" id="gatePrompt">
     <span class="gate-prompt-ornament">✦</span>
-    <button id="openInvitation" class="gate-open-button" type="button"><span class="gate-finger">↗</span><span>Tap to open</span></button>
+    <button id="openInvitation" class="gate-open-button" type="button"><span class="gate-finger" aria-hidden="true">👇</span><span>Tap to open</span></button>
+    <span class="gate-tap-cue" aria-hidden="true"><span class="cue-heart">♥</span><span class="cue-hand">👆</span><span class="cue-flower">✿</span></span>
     <span class="gate-prompt-note">A beautiful celebration awaits</span>
   </div>
 
