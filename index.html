@@ -423,6 +423,14 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 
 </style>
 
+
+<style id="mobile-horizontal-overflow-fix">
+/* Keep the page viewport locked to the screen width on phones. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{position:relative}
+img,video,iframe{max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+</style>
 </head>
 <body class="locked">
 <audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
