@@ -850,6 +850,46 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
 @media(max-width:560px){
   .intro.gate-stage .door:before{inset:4%}
 }
+
+/* Couple photo reveal + romantic welcome portraits */
+.gate-reveal-photo{
+  position:absolute;z-index:2;inset:0;display:grid;place-items:center;
+  padding:clamp(28px,6vh,58px) clamp(18px,7vw,90px);
+  opacity:0;transform:scale(1.045);
+  transition:opacity 1.1s ease,transform 1.8s cubic-bezier(.2,.7,.2,1);
+  background:linear-gradient(180deg,rgba(24,15,18,.12),rgba(24,15,18,.25));
+}
+.gate-reveal-photo img{
+  display:block;width:min(100%,760px);height:100%;max-height:88svh;object-fit:contain;
+  border:7px solid rgba(247,231,202,.92);outline:1px solid rgba(169,126,61,.8);
+  box-shadow:0 22px 80px rgba(0,0,0,.35);border-radius:46% 46% 12px 12px / 20% 20% 12px 12px;
+}
+.intro.gate-stage.door-open .gate-reveal-photo{opacity:1;transform:scale(1)}
+.intro.gate-stage.door-open .gate-frame{opacity:.18;z-index:4}
+.intro.gate-stage.door-open .door{z-index:6}
+.welcome-card{overflow:hidden}
+.welcome-photo{
+  display:block;width:min(100%,330px);height:clamp(118px,21vh,190px);object-fit:cover;
+  object-position:center 43%;margin:0 auto 20px;border:4px solid #d4b77d;
+  outline:1px solid rgba(164,128,69,.4);border-radius:150px 150px 18px 18px;
+  box-shadow:0 12px 30px rgba(42,35,25,.18)
+}
+.welcome-hands{
+  display:block;width:76px;height:76px;object-fit:cover;object-position:center;
+  margin:18px auto 0;border-radius:50%;border:3px solid #d4b77d;
+  box-shadow:0 5px 18px rgba(42,35,25,.2)
+}
+.petal{z-index:8;box-shadow:0 2px 5px rgba(80,35,42,.12)}
+@media(max-width:560px){
+ .gate-reveal-photo{padding:8vh 5vw 10vh}
+ .gate-reveal-photo img{width:100%;height:78svh;object-fit:cover;object-position:center 42%;border-width:4px}
+ .welcome-photo{height:clamp(112px,18vh,150px);margin-bottom:15px}
+ .welcome-hands{width:62px;height:62px;margin-top:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gate-reveal-photo,.gate-reveal-photo img{transition:none}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -861,6 +901,7 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
   <div id="balloons" class="field"></div>
   <div id="hearts" class="field"></div>
   <div id="petals" class="field"></div>
+  <div class="gate-reveal-photo" aria-hidden="true"><img src="assets/DSC_2365.JPG" alt="Shubham and Ashwini together beneath a stone arch"></div>
   <div class="door left"></div><div class="door right"></div>
   <div class="gate-frame" aria-hidden="true"><span class="gate-top">✦</span><span class="gate-side gate-side-left"></span><span class="gate-side gate-side-right"></span><span class="gate-bottom">❧</span></div>
   <div class="gate-prompt" id="gatePrompt">
@@ -870,6 +911,7 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
   </div>
   <div class="welcome-stage" id="welcomeStage" aria-hidden="true">
     <div class="welcome-card">
+      <img class="welcome-photo" src="assets/DSC_2365.JPG" alt="Shubham and Ashwini wedding portrait">
       <div class="welcome-eyebrow">Together with our families</div>
       <div class="welcome-flourish">❧</div>
       <div class="welcome-names">Shubham <span>&</span> Ashwini</div>
@@ -877,6 +919,7 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
       <div class="welcome-date-label">REQUEST THE HONOUR OF YOUR PRESENCE</div>
       <div class="welcome-date">29 <small>·</small> 01 <small>·</small> 2027</div>
       <div class="welcome-day">FRIDAY · 12:15 IN THE AFTERNOON</div>
+      <img class="welcome-hands" src="assets/DSC_2184.JPG" alt="Shubham and Ashwini holding hands">
       <button id="enterInvitation" class="enter-invitation" type="button">Enter the invitation <span>→</span></button>
     </div>
   </div>
