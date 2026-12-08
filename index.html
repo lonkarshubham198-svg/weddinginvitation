@@ -996,10 +996,12 @@ setup();addEventListener('resize',()=>{if(!done)setup()});
       const wa=document.getElementById('whatsappBlessing');
       if(!msg){out.textContent='Please write a little message first. ♥';social.hidden=true;return;}
       const phone='917798070864';
-      const text='Wedding Message for Shubham & Ashwini%0A%0AType: '+encodeURIComponent(type)+'%0AName: '+encodeURIComponent(name)+'%0AMessage: '+encodeURIComponent(msg);
-      wa.href='https://wa.me/'+phone+'?text='+text;
-      out.textContent='Thank you, '+name+' ♥ Your message is ready. Tap WhatsApp to send it.';
+      const message='Wedding Message for Shubham & Ashwini\n\nType: '+type+'\nName: '+name+'\nMessage: '+msg;
+      wa.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
       social.hidden=false;
+      out.textContent='Opening WhatsApp with the message you wrote, '+name+' ♥';
+      // Open WhatsApp directly from this button click; the guest only needs to tap Send in WhatsApp.
+      window.open(wa.href,'_blank','noopener,noreferrer');
     });
   }
 })();
