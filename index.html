@@ -690,6 +690,55 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
 }
 @media(prefers-reduced-motion:reduce){.gate-frame,.intro-inner{transition:none}}
 </style>
+
+<style id="tap-to-unveil-premium">
+.intro .hint{max-width:390px;margin:0 auto 18px;line-height:1.8;color:#ead6b4;font-size:10px}
+.intro .invitation-reveal-card{
+  width:min(100%,430px);height:clamp(220px,31vh,260px);
+  border:1px solid rgba(236,201,137,.78);border-radius:20px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(242,212,157,.16),transparent 60%),linear-gradient(145deg,#493044 0%,#281a2b 52%,#1b1422 100%);
+  box-shadow:0 22px 58px rgba(0,0,0,.38),0 0 0 6px rgba(225,188,116,.075),inset 0 1px rgba(255,255,255,.12);overflow:hidden;
+}
+.intro .invitation-reveal-card:before,.intro .invitation-reveal-card:after{
+  content:"";position:absolute;z-index:2;top:14px;bottom:14px;width:22px;
+  border-top:1px solid rgba(232,195,127,.5);border-bottom:1px solid rgba(232,195,127,.5);pointer-events:none;
+}
+.intro .invitation-reveal-card:before{left:14px;border-left:1px solid rgba(232,195,127,.5)}
+.intro .invitation-reveal-card:after{right:14px;border-right:1px solid rgba(232,195,127,.5)}
+.intro .invitation-reveal-card .reveal{
+  z-index:1;background:radial-gradient(ellipse at 50% 12%,rgba(225,188,119,.13),transparent 62%),linear-gradient(145deg,#493044,#241827 78%);
+  color:#f6e7c9;padding:22px 34px;
+}
+.intro .invitation-reveal-card .reveal small{color:#e7c98f;font-size:9px;letter-spacing:.22em}
+.intro .invitation-reveal-card .reveal strong{color:#f7e5bf;font-size:clamp(40px,8vw,55px);text-shadow:0 4px 24px rgba(0,0,0,.3)}
+.intro .invitation-reveal-card .reveal em{color:#e9c58b;font-size:clamp(27px,6vw,34px)}
+.reveal-divider{display:block;margin:7px 0 11px;color:#d7b577;font-size:12px;letter-spacing:.28em}
+.open-invitation{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:13px;min-width:196px;min-height:46px;margin:0 auto;padding:0 21px;
+  border:1px solid rgba(255,230,180,.85);border-radius:999px;background:linear-gradient(115deg,#b88743,#f0d69d 48%,#bd914f);
+  color:#321c2c;font:700 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+  box-shadow:0 7px 24px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.7);cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;-webkit-tap-highlight-color:transparent;
+}
+.open-invitation:hover{transform:translateY(-2px);box-shadow:0 11px 30px rgba(0,0,0,.32),0 0 22px rgba(240,214,157,.2);filter:brightness(1.05)}
+.open-invitation:active{transform:scale(.97)}
+.open-invitation:focus-visible{outline:2px solid #fff0c7;outline-offset:4px}
+.open-icon{font-size:17px;line-height:1}.open-arrow{font-size:17px;transition:transform .25s ease}
+.open-invitation:hover .open-arrow{transform:translateX(4px)}
+.intro .invitation-reveal-card canvas{display:none}
+.intro .invitation-reveal-card .shine{z-index:3;opacity:.48}
+.intro .progress{width:150px;height:2px;margin:18px auto 12px;background:rgba(255,255,255,.12)}
+.intro .progress span{background:linear-gradient(90deg,#bd914f,#ffe9b7,#bd914f)}
+@media(max-width:560px){
+  .intro .intro-inner{padding:22px 13px}
+  .intro .invitation-reveal-card{height:clamp(225px,31vh,250px);border-radius:17px}
+  .intro .invitation-reveal-card .reveal{padding:20px 27px}
+  .intro .invitation-reveal-card .reveal strong{font-size:clamp(39px,10vw,49px)}
+  .open-invitation{min-height:48px;min-width:190px}
+  .intro .hint{font-size:9px;letter-spacing:.16em;margin-bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){.open-invitation,.open-arrow{transition:none}}
+</style>
 </head>
 <body class="locked">
 <audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
@@ -706,18 +755,22 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
   <div class="intro-inner">
     <div class="kicker">With love, blessings & a little magic</div>
     <div class="names-mini">Shubham <span>&</span> Ashwini</div>
-    <div class="hint">Scratch the golden veil</div>
-    <div id="scratch" class="scratch">
+    <div class="hint">A celebration of love · An invitation to forever</div>
+    <div id="scratch" class="scratch invitation-reveal-card">
       <div class="reveal">
-        <small>Save the date</small>
+        <small>With the blessings of our families</small>
         <strong>29 · 01 · 2027</strong>
         <em>Shubham & Ashwini</em>
+        <span class="reveal-divider">✦ &nbsp; ✧ &nbsp; ✦</span>
+        <button id="openInvitation" class="open-invitation" type="button">
+          <span class="open-icon">✧</span><span>Tap to unveil</span><span class="open-arrow">→</span>
+        </button>
       </div>
-      <canvas id="scratchCanvas"></canvas>
+      <canvas id="scratchCanvas" aria-hidden="true"></canvas>
       <div class="shine"></div>
     </div>
     <div class="progress"><span id="progress"></span></div>
-    <div class="note">Scratch just a little — at 20% the music & magic begin ✨</div>
+    <div class="note">A little tap, and our celebration begins ✨</div>
   </div>
 </div>
 
@@ -1216,33 +1269,13 @@ scrollGuide.addEventListener('click',()=>{
 function showScrollGuide(){
   setTimeout(()=>scrollGuide.classList.add('show'),900);
 }
-canvas.addEventListener('pointerdown',e=>{
-  e.preventDefault();
-  active=true;lastPoint=null;
-  try{canvas.setPointerCapture(e.pointerId);}catch(err){}
-  // Directly start the real song from the user's finger gesture.
+// A single deliberate tap opens the invitation and starts the wedding song
+// directly inside the user's gesture for mobile browser audio compatibility.
+document.getElementById('openInvitation').addEventListener('click',()=>{
+  if(done)return;
   startMusicFromGesture();
-  scratch(e);
-},{passive:false});
-canvas.addEventListener('pointermove',e=>{if(active)scratch(e)},{passive:false});
-function stopScratching(){active=false;lastPoint=null;check();if(scratchDistance>=260)finish();}
-canvas.addEventListener('pointerup',stopScratching);
-canvas.addEventListener('pointercancel',stopScratching);
-canvas.addEventListener('lostpointercapture',stopScratching);
-
-// Extra mobile compatibility: some WebKit builds recognize touchstart/touchend
-// differently from pointer events. These only run the one-time unlock and do
-// not change the scratch animation.
-canvas.addEventListener('touchstart',e=>{
-  // Some Android Chrome versions expose the first finger contact as a
-  // touchstart before pointerdown. Keep play() directly inside this gesture.
-  startMusicFromGesture();
-},{passive:false});
-canvas.addEventListener('touchend',()=>{
-  // Fallback for browsers that only permit media after touch release.
-  startMusicFromGesture();
-},{passive:false});
-setup();addEventListener('resize',()=>{if(!done)setup()});
+  finish();
+});
 </script>
 
 <script>
