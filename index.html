@@ -739,38 +739,87 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
 }
 @media(prefers-reduced-motion:reduce){.open-invitation,.open-arrow{transition:none}}
 </style>
+
+<style id="two-stage-royal-gate">
+/* Stage one: an uncluttered closed palace gate */
+.intro.gate-stage{background:radial-gradient(ellipse at 50% 48%,rgba(210,164,91,.18),transparent 43%),linear-gradient(145deg,#100b16,#281322 52%,#120c18)}
+.intro.gate-stage .gate-frame{z-index:5;width:min(86vw,760px);height:min(88svh,850px);border-color:rgba(232,194,119,.72);box-shadow:0 0 0 8px rgba(232,194,119,.045),0 0 70px rgba(232,194,119,.12),inset 0 0 65px rgba(232,194,119,.07)}
+.intro.gate-stage .door{z-index:6;opacity:1;width:50%;pointer-events:none;background:linear-gradient(90deg,#20101c,#452333 48%,#281522);box-shadow:inset 0 0 0 2px rgba(225,188,116,.62),inset 0 0 70px rgba(0,0,0,.55)}
+.intro.gate-stage .door:before{inset:3.5%;border:1px solid rgba(230,195,129,.54);border-radius:48% 48% 10px 10px / 18% 18% 10px 10px}
+.intro.gate-stage .door:after{width:12px;height:12px;background:radial-gradient(circle,#fff0c5,#c79a4e 62%,#68421f);box-shadow:0 0 22px rgba(255,226,164,.55)}
+.intro.gate-stage .door.left{transform:translateX(0);left:0}
+.intro.gate-stage .door.right{transform:translateX(0);right:0}
+.intro.gate-stage .intro-inner{display:none}
+.gate-prompt{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;flex-direction:column;gap:15px;width:min(80vw,320px);text-align:center}
+.gate-prompt-ornament{color:#f0d59d;font-size:25px;text-shadow:0 0 24px rgba(239,207,143,.65);animation:gatePulse 2.5s ease-in-out infinite}
+.gate-open-button{display:flex;align-items:center;justify-content:center;gap:13px;min-width:205px;min-height:58px;padding:0 25px;border:1px solid #f1d69d;border-radius:999px;background:linear-gradient(120deg,#9c7137,#f4dca8 48%,#b88843);color:#2c1824;font:700 11px Inter,sans-serif;letter-spacing:.23em;text-transform:uppercase;box-shadow:0 10px 36px rgba(0,0,0,.4),0 0 32px rgba(239,207,143,.2),inset 0 1px rgba(255,255,255,.8);cursor:pointer;animation:gateButtonGlow 2.8s ease-in-out infinite}
+.gate-finger{font-size:19px}
+.gate-prompt-note{color:#e5cfaa;font:italic 17px "Cormorant Garamond",serif;letter-spacing:.04em;text-shadow:0 2px 12px #160d17}
+@keyframes gatePulse{50%{transform:scale(1.16);opacity:.72}}
+@keyframes gateButtonGlow{50%{box-shadow:0 12px 42px rgba(0,0,0,.48),0 0 38px rgba(239,207,143,.34),inset 0 1px rgba(255,255,255,.8)}}
+/* Stage two: doors reveal a separate invitation welcome page */
+.welcome-stage{position:absolute;z-index:10;inset:0;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);transition:opacity .8s ease,transform .8s ease,visibility .8s}
+.welcome-stage.show{opacity:1;visibility:visible;transform:none}
+.welcome-card{position:relative;width:min(88vw,600px);padding:clamp(34px,6vh,62px) 25px;text-align:center;border:1px solid rgba(234,198,129,.65);outline:1px solid rgba(234,198,129,.2);outline-offset:8px;border-radius:240px 240px 22px 22px;background:radial-gradient(ellipse at 50% 0%,rgba(230,194,127,.16),transparent 55%),linear-gradient(150deg,rgba(57,32,48,.97),rgba(24,15,27,.98));box-shadow:0 28px 90px rgba(0,0,0,.46),inset 0 1px rgba(255,255,255,.1);color:#f8e9ca}
+.welcome-eyebrow{font:500 9px Inter,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#e7c991}
+.welcome-flourish{margin:12px 0 2px;color:#dcb875;font-size:27px}
+.welcome-names{font:500 clamp(47px,9vw,76px)/1.05 "Cormorant Garamond",serif;color:#f5e2bc;text-shadow:0 5px 28px rgba(0,0,0,.3)}
+.welcome-names span{font-family:"Great Vibes",cursive;color:#d9b574;font-size:.8em}
+.welcome-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 22px;color:#e6c384}
+.welcome-rule i{display:block;width:55px;height:1px;background:linear-gradient(90deg,transparent,#d9b574)}
+.welcome-rule i:last-child{transform:rotate(180deg)}
+.welcome-date-label{font:500 8px Inter,sans-serif;letter-spacing:.2em;color:#d9c3a3}
+.welcome-date{margin:12px 0 5px;color:#f2d69e;font:500 clamp(34px,7vw,49px) "Cormorant Garamond",serif;letter-spacing:.08em}
+.welcome-date small{color:#b58b50;font-size:.7em}
+.welcome-day{font:500 9px Inter,sans-serif;letter-spacing:.18em;color:#e5d2b6}
+.enter-invitation{display:inline-flex;align-items:center;gap:22px;margin-top:30px;min-height:49px;padding:0 23px;border:1px solid rgba(239,211,158,.8);border-radius:999px;background:linear-gradient(120deg,#a77b40,#f0d9a9 50%,#b98e4e);color:#2e1b27;font:700 9px Inter,sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;box-shadow:0 9px 28px rgba(0,0,0,.28)}
+.enter-invitation span{font-size:18px;transition:transform .2s}.enter-invitation:hover span{transform:translateX(4px)}
+.intro.leaving-welcome .welcome-stage{opacity:0;transform:translateY(-12px) scale(1.02)}
+.intro.leaving-welcome .door{opacity:0;transition:opacity .5s ease}
+.intro.gate-stage.door-open .door{transition:transform 1.5s cubic-bezier(.76,0,.24,1),opacity .3s ease}
+.intro.gate-stage.door-open .door.left{transform:translateX(-105%)}
+.intro.gate-stage.door-open .door.right{transform:translateX(105%)}
+.intro.gate-stage.door-open .gate-frame{opacity:.12;transition:opacity .8s ease}
+.intro.gate-stage.door-open .gate-prompt{opacity:0;transition:opacity .35s ease;pointer-events:none}
+@media(max-width:560px){
+ .intro.gate-stage .gate-frame{width:92vw;height:88svh}
+ .gate-open-button{min-height:56px;min-width:195px}
+ .gate-prompt-note{font-size:15px}
+ .welcome-card{width:min(88vw,460px);padding:clamp(31px,6vh,48px) 18px;border-radius:180px 180px 20px 20px}
+ .welcome-names{font-size:clamp(43px,11vw,58px)}
+ .welcome-date{font-size:37px}
+ .welcome-date-label{font-size:7px;letter-spacing:.15em}
+}
+@media(prefers-reduced-motion:reduce){.gate-prompt-ornament,.gate-open-button{animation:none}.welcome-stage,.door{transition-duration:.01ms!important}}
+</style>
 </head>
 <body class="locked">
 <audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
 <button id="musicBtn" class="music" aria-label="Pause or play music">♪</button>
 <button id="scrollGuide" class="scroll-guide" aria-label="Scroll to explore more">Scroll to explore <span class="arrow">↓</span></button>
 
-<div id="intro" class="intro">
+<div id="intro" class="intro door-close gate-stage">
   <div id="balloons" class="field"></div>
   <div id="hearts" class="field"></div>
   <div id="petals" class="field"></div>
   <div class="door left"></div><div class="door right"></div>
   <div class="gate-frame" aria-hidden="true"><span class="gate-top">✦</span><span class="gate-side gate-side-left"></span><span class="gate-side gate-side-right"></span><span class="gate-bottom">❧</span></div>
-
-  <div class="intro-inner">
-    <div class="kicker">With love, blessings & a little magic</div>
-    <div class="names-mini">Shubham <span>&</span> Ashwini</div>
-    <div class="hint">A celebration of love · An invitation to forever</div>
-    <div id="scratch" class="scratch invitation-reveal-card">
-      <div class="reveal">
-        <small>With the blessings of our families</small>
-        <strong>29 · 01 · 2027</strong>
-        <em>Shubham & Ashwini</em>
-        <span class="reveal-divider">✦ &nbsp; ✧ &nbsp; ✦</span>
-        <button id="openInvitation" class="open-invitation" type="button">
-          <span class="open-icon">✧</span><span>Tap to unveil</span><span class="open-arrow">→</span>
-        </button>
-      </div>
-      <canvas id="scratchCanvas" aria-hidden="true"></canvas>
-      <div class="shine"></div>
+  <div class="gate-prompt" id="gatePrompt">
+    <span class="gate-prompt-ornament">✦</span>
+    <button id="openInvitation" class="gate-open-button" type="button"><span class="gate-finger">↗</span><span>Tap to open</span></button>
+    <span class="gate-prompt-note">A beautiful celebration awaits</span>
+  </div>
+  <div class="welcome-stage" id="welcomeStage" aria-hidden="true">
+    <div class="welcome-card">
+      <div class="welcome-eyebrow">Together with our families</div>
+      <div class="welcome-flourish">❧</div>
+      <div class="welcome-names">Shubham <span>&</span> Ashwini</div>
+      <div class="welcome-rule"><i></i><span>✦</span><i></i></div>
+      <div class="welcome-date-label">REQUEST THE HONOUR OF YOUR PRESENCE</div>
+      <div class="welcome-date">29 <small>·</small> 01 <small>·</small> 2027</div>
+      <div class="welcome-day">FRIDAY · 12:15 IN THE AFTERNOON</div>
+      <button id="enterInvitation" class="enter-invitation" type="button">Enter the invitation <span>→</span></button>
     </div>
-    <div class="progress"><span id="progress"></span></div>
-    <div class="note">A little tap, and our celebration begins ✨</div>
   </div>
 </div>
 
@@ -1226,22 +1275,31 @@ function petalMagic(){
   const f=document.getElementById('petals'),colors=['#f2a6b6','#f9d7df','#e6c46f','#fff0d9'];
   for(let i=0;i<42;i++){let p=document.createElement('i');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.background=colors[i%4];p.style.setProperty('--dur',(3.3+Math.random()*3)+'s');p.style.setProperty('--x',((Math.random()*2-1)*180)+'px');p.style.animationDelay=(Math.random()*1.4)+'s';f.appendChild(p)}
 }
-async function finish(){
-  if(done)return;done=true;prog.style.width='100%';
-  // Music was started by the first touch gesture. Keep it playing.
-  startMusic();
+function finish(){
+  if(done)return;
+  done=true;
   balloonMagic();heartMagic();petalMagic();
-  canvas.style.transition='opacity .55s ease,transform .55s ease';canvas.style.opacity='0';canvas.style.transform='scale(1.04)';
-  setTimeout(()=>intro.classList.add('door-close'),280);
-  setTimeout(()=>intro.classList.add('door-open'),980);
-  setTimeout(()=>{intro.classList.add('hide');document.body.classList.remove('locked')},1900);
+  intro.classList.add('door-open');
+  intro.classList.remove('gate-stage');
+  setTimeout(()=>{
+    document.getElementById('gatePrompt').hidden=true;
+    const welcome=document.getElementById('welcomeStage');
+    welcome.classList.add('show');
+    welcome.setAttribute('aria-hidden','false');
+    intro.classList.add('welcome-visible');
+  },1250);
+}
+function enterInvitation(){
+  intro.classList.add('leaving-welcome');
+  setTimeout(()=>{
+    intro.classList.add('hide');
+    document.body.classList.remove('locked');
+  },650);
   setTimeout(()=>{
     intro.remove();
-    // After the magical reveal, give the guest a gentle visual nudge downward
-    // so it is immediately clear there is more invitation content below.
     gentleFirstScroll();
     showScrollGuide();
-  },2800);
+  },1550);
 }
 
 function slowScrollBy(distance){
@@ -1276,6 +1334,7 @@ document.getElementById('openInvitation').addEventListener('click',()=>{
   startMusicFromGesture();
   finish();
 });
+document.getElementById('enterInvitation').addEventListener('click',enterInvitation);
 </script>
 
 <script>
