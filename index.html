@@ -1128,7 +1128,6 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
     <p class="lead">A little glimpse of our special moments.</p>
     <div class="video-placeholder" id="weddingVideoShell">
       <button class="play-ring" id="weddingVideoPlay" type="button" aria-label="Play Shubham and Ashwini wedding teaser" title="Play wedding teaser">▶</button>
-      <button class="music-return" id="weddingMusicReturn" type="button" aria-label="Stop video and play wedding song" title="Stop video and play wedding song" hidden>♪</button>
       <div id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser"></div>
     </div>
   </div>
@@ -1297,7 +1296,6 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
   const shell=document.getElementById('weddingVideoShell');
   const playButton=document.getElementById('weddingVideoPlay');
   const playerContainer=document.getElementById('weddingVideoFrame');
-  const returnButton=document.getElementById('weddingMusicReturn');
   const audio=document.getElementById('bgMusic');
   const musicBtn=document.getElementById('musicBtn');
   const rawTime=url.searchParams.get('t')||'0';
@@ -1365,7 +1363,6 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
     }
     shell.classList.remove('has-video');
     playButton.hidden=false;
-    returnButton.hidden=true;
   }
   window.stopWeddingVideoAndRestore=stopVideoAndRestore;
 
@@ -1374,13 +1371,8 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
     pauseSong();
     shell.classList.add('has-video');
     playButton.hidden=true;
-    returnButton.hidden=false;
     pendingVideoStart=true;
     loadYouTubeAPI();
-  });
-  returnButton.addEventListener('click',()=>{
-    stopVideoAndRestore();
-    resumeSong();
   });
 })();
 
