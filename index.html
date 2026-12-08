@@ -223,9 +223,9 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 @keyframes teaserPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,213,142,.34),0 0 35px rgba(242,213,142,.24)}50%{box-shadow:0 0 0 13px rgba(242,213,142,0),0 0 48px rgba(242,213,142,.42)}}
 @keyframes teaserRipple{0%{transform:scale(.88);opacity:.85}100%{transform:scale(1.22);opacity:0}}
 .music-return{
-  position:absolute;right:14px;top:14px;z-index:3;padding:10px 15px;border:1px solid rgba(242,213,142,.7);
-  border-radius:999px;background:rgba(35,7,20,.86);color:#fff2df;font:600 11px Inter,sans-serif;
-  letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(8px)
+  position:absolute;right:14px;top:14px;z-index:3;width:42px;height:42px;padding:0;display:grid;place-items:center;
+  border:1px solid rgba(242,213,142,.7);border-radius:50%;background:rgba(35,7,20,.86);color:#fff2df;
+  font:700 20px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px)
 }
 .music-return:hover{background:#7c173b}
 .music-return[hidden]{display:none}
@@ -532,7 +532,7 @@ img,video,iframe{max-width:100%}
     <p class="lead">A little glimpse of our special moments.</p>
     <div class="video-placeholder" id="weddingVideoShell">
       <button class="play-ring" id="weddingVideoPlay" type="button" aria-label="Play Shubham and Ashwini wedding teaser" title="Play wedding teaser">▶</button>
-      <button class="music-return" id="weddingMusicReturn" type="button" hidden>♪ Stop video & play wedding song</button>
+      <button class="music-return" id="weddingMusicReturn" type="button" aria-label="Stop video and play wedding song" title="Stop video and play wedding song" hidden>♪</button>
       <div id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser"></div>
     </div>
   </div>
