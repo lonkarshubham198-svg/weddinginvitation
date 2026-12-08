@@ -240,14 +240,13 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
   max-width:680px;margin:32px auto 0;padding:28px;border-radius:26px;background:#fff;
   border:1px solid rgba(217,170,80,.34);box-shadow:0 16px 40px rgba(91,32,51,.08)
 }
-.blessing-label{display:block;text-align:left;margin:0 0 9px;color:#7c173b;font:600 13px Inter,sans-serif}
-.blessing-box input,.blessing-box textarea,.blessing-type{
+.blessing-box input,.blessing-box textarea{
   display:block;width:100%;border:1px solid #ead7d4;border-radius:14px;padding:13px 15px;margin-bottom:12px;
   font:15px Inter,sans-serif;background:#fffaf7;color:#39252d;outline:none
 }
-.blessing-box input:focus,.blessing-box textarea:focus,.blessing-type:focus{border-color:#bd8c43;box-shadow:0 0 0 3px rgba(217,170,80,.13)}
+.blessing-box input:focus,.blessing-box textarea:focus{border-color:#bd8c43;box-shadow:0 0 0 3px rgba(217,170,80,.13)}
 .blessing-box textarea{resize:vertical;min-height:130px}
-.blessing-type{cursor:pointer}
+.blessing-hint{margin:2px 0 9px;text-align:left;color:#8a6c76;font:400 12px/1.6 Inter,sans-serif}
 .blessing-box button{
   border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#7c173b,#b8325a);
   color:white;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(124,23,59,.18)
@@ -1248,19 +1247,9 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
     <h2>Your Blessings 💛</h2>
     <p class="lead">A little message becomes a memory forever.</p>
     <div class="blessing-box">
-      <label class="blessing-label" for="blessingType">Choose your message type</label>
-      <select id="blessingType" class="blessing-type">
-        <option value="">Choose a message type (optional)</option>
-        <option value="🙏 Blessing">🙏 Blessing</option>
-        <option value="🎉 Congratulations">🎉 Congratulations</option>
-        <option value="❤️ Love Note">❤️ Love Note</option>
-        <option value="😄 Funny Message">😄 Funny Message</option>
-        <option value="📸 Memory">📸 Memory</option>
-        <option value="🌸 शुभेच्छा">🌸 शुभेच्छा</option>
-        <option value="✨ Other">✨ Other</option>
-      </select>
       <input id="blessingName" type="text" placeholder="Your name (optional)" maxlength="80">
-      <textarea id="blessingMessage" rows="5" maxlength="2000" placeholder="Wishing you both a lifetime of love, happiness and togetherness!"></textarea>
+      <p class="blessing-hint">Keep our message, or edit it and write your own. 💛</p>
+      <textarea id="blessingMessage" rows="5" maxlength="2000">Wishing you both a lifetime of love, happiness and togetherness! May your journey ahead be filled with joy, laughter and countless beautiful memories. ♥</textarea>
       <button id="blessingBtn" type="button">Send Blessing ♥</button>
       <div id="blessingThanks" class="blessing-thanks" aria-live="polite"></div>
       <div id="blessingSocial" class="blessing-social" hidden>
@@ -1571,14 +1560,13 @@ document.getElementById('openInvitation').addEventListener('click',()=>{
   if(btn){
     btn.addEventListener('click',()=>{
       const name=(document.getElementById('blessingName').value||'A loved one').trim()||'A loved one';
-      const type=(document.getElementById('blessingType').value||'Not selected').trim();
       const msg=(document.getElementById('blessingMessage').value||'').trim();
       const out=document.getElementById('blessingThanks');
       const social=document.getElementById('blessingSocial');
       const wa=document.getElementById('whatsappBlessing');
       if(!msg){out.textContent='Please write a little message first. ♥';social.hidden=true;return;}
       const phone='917798070864';
-      const message='Wedding Message for Shubham & Ashwini\n\nType: '+type+'\nName: '+name+'\nMessage: '+msg;
+      const message='Wedding wishes for Shubham & Ashwini\n\nFrom: '+name+'\n\n'+msg;
       wa.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
       social.hidden=false;
       out.textContent='Opening WhatsApp with the message you wrote, '+name+' ♥';
