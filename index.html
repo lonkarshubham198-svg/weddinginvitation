@@ -228,6 +228,9 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 .teaser-video-controls{display:flex;justify-content:center;align-items:center;margin:14px auto 0}
 .teaser-video-toggle{display:none;align-items:center;gap:10px;padding:10px 19px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:#171717;color:#fff;font:600 13px Inter,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:background .2s ease,transform .2s ease}
 .teaser-video-toggle.visible{display:inline-flex}
+.teaser-video-toggle.visible{animation:teaserControlBlink 2.2s ease-in-out infinite}
+@keyframes teaserControlBlink{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.22),0 0 0 0 rgba(242,213,142,0)}50%{box-shadow:0 4px 16px rgba(0,0,0,.24),0 0 0 5px rgba(242,213,142,.12)}}
+@media(prefers-reduced-motion:reduce){.teaser-video-toggle.visible{animation:none}}
 .teaser-video-toggle:hover{background:#303030;transform:translateY(-1px)}
 .teaser-video-toggle .toggle-icon{font-size:15px;line-height:1;color:#fff}
 .teaser-video-toggle:focus-visible{outline:2px solid #f2d58e;outline-offset:3px}
