@@ -225,12 +225,7 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
 .play-ring:focus-visible{outline:2px solid #fff;outline-offset:5px}
 .play-ring[hidden]{display:none}
 /* Simple YouTube-style play/pause control for the wedding teaser */
-.teaser-video-controls{display:flex;justify-content:center;align-items:center;margin:14px auto 0}
-.teaser-video-toggle{display:none;align-items:center;gap:10px;padding:10px 19px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:#171717;color:#fff;font:600 13px Inter,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:background .2s ease,transform .2s ease}
-.teaser-video-toggle.visible{display:inline-flex}
-.teaser-video-toggle:hover{background:#303030;transform:translateY(-1px)}
-.teaser-video-toggle .toggle-icon{font-size:15px;line-height:1;color:#fff}
-.teaser-video-toggle:focus-visible{outline:2px solid #f2d58e;outline-offset:3px}
+
 @media(max-width:560px){.play-ring{width:70px;height:70px;flex-basis:70px}.play-symbol{font-size:23px}}
 @keyframes teaserPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,213,142,.24),0 0 22px rgba(242,213,142,.14)}50%{box-shadow:0 0 0 7px rgba(242,213,142,0),0 0 31px rgba(242,213,142,.28)}}
 @keyframes teaserRipple{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.2);opacity:0}}
@@ -1190,9 +1185,6 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
       <button class="play-ring" id="weddingVideoPlay" type="button" aria-label="Play wedding teaser" title="Play wedding teaser"><span class="play-symbol" aria-hidden="true">▶</span></button>
       <div id="weddingVideoFrame" title="Shubham and Ashwini wedding teaser"></div>
     </div>
-    <div class="teaser-video-controls">
-      <button id="weddingVideoToggle" class="teaser-video-toggle" type="button" aria-label="Pause wedding teaser" title="Pause wedding teaser"><span class="toggle-icon" aria-hidden="true">❚❚</span><span class="toggle-label">Pause</span></button>
-    </div>
   </div>
 </section>
 
@@ -1350,7 +1342,6 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
   const shell=document.getElementById('weddingVideoShell');
   const playButton=document.getElementById('weddingVideoPlay');
   const playerContainer=document.getElementById('weddingVideoFrame');
-  const toggleButton=document.getElementById('weddingVideoToggle');
   const audio=document.getElementById('bgMusic');
   const musicBtn=document.getElementById('musicBtn');
   const rawTime=url.searchParams.get('t')||'0';
@@ -1384,21 +1375,8 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
         onStateChange:function(event){
           if(event.data===YT.PlayerState.PLAYING){
             pauseSong();
-            toggleButton.classList.add('visible');
-            toggleButton.querySelector('.toggle-icon').textContent='❚❚';
-            toggleButton.querySelector('.toggle-label').textContent='Pause';
-            toggleButton.setAttribute('aria-label','Pause wedding teaser');
-            toggleButton.title='Pause wedding teaser';
-          }else if(event.data===YT.PlayerState.PAUSED){
+          }else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){
             resumeSong();
-            toggleButton.classList.add('visible');
-            toggleButton.querySelector('.toggle-icon').textContent='▶';
-            toggleButton.querySelector('.toggle-label').textContent='Play';
-            toggleButton.setAttribute('aria-label','Play wedding teaser');
-            toggleButton.title='Play wedding teaser';
-          }else if(event.data===YT.PlayerState.ENDED){
-            resumeSong();
-            toggleButton.classList.remove('visible');
           }
         },
         onError:function(event){
@@ -1431,15 +1409,8 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
     }
     shell.classList.remove('has-video');
     playButton.hidden=false;
-    toggleButton.classList.remove('visible');
   }
   window.stopWeddingVideoAndRestore=stopVideoAndRestore;
-  toggleButton.addEventListener('click',()=>{
-    if(!player)return;
-    const state=player.getPlayerState();
-    if(state===YT.PlayerState.PLAYING)player.pauseVideo();
-    else player.playVideo();
-  });
 
   playButton.addEventListener('click',()=>{
     if(shell.classList.contains('has-video'))return;
