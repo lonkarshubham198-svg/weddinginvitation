@@ -597,6 +597,99 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
   .magic-count .count-unit{transition:none}
 }
 </style>
+
+<style id="modern-royal-welcome-gate">
+/* Modern royal entrance for the opening invitation */
+.intro{
+  background:
+    radial-gradient(ellipse at 50% 38%,rgba(218,177,111,.18),transparent 42%),
+    radial-gradient(circle at 12% 12%,rgba(211,137,163,.18),transparent 27%),
+    radial-gradient(circle at 90% 88%,rgba(211,164,87,.15),transparent 30%),
+    linear-gradient(145deg,#170d19 0%,#351526 48%,#1c101e 100%);
+}
+.intro:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+  background-image:radial-gradient(rgba(247,220,164,.65) .7px,transparent .7px);
+  background-size:31px 31px;
+  mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);
+}
+.gate-frame{
+  position:absolute;z-index:2;pointer-events:none;
+  width:min(88vw,760px);height:min(84svh,760px);
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  border:1px solid rgba(230,194,124,.52);
+  border-radius:48% 48% 18px 18px / 28% 28% 18px 18px;
+  box-shadow:0 0 0 7px rgba(230,194,124,.045),0 0 55px rgba(222,176,100,.11),inset 0 0 48px rgba(220,177,109,.055);
+}
+.gate-frame:before{
+  content:"";position:absolute;inset:13px;
+  border:1px solid rgba(230,194,124,.25);
+  border-radius:inherit;
+}
+.gate-top{
+  position:absolute;top:-19px;left:50%;transform:translateX(-50%);
+  width:42px;height:42px;display:grid;place-items:center;
+  border:1px solid rgba(239,207,145,.7);border-radius:50%;
+  background:#281522;color:#f0d39a;font-size:20px;
+  box-shadow:0 0 24px rgba(236,195,116,.25);
+}
+.gate-side{
+  position:absolute;top:30%;bottom:8%;width:5px;
+  background:linear-gradient(180deg,transparent,rgba(226,187,116,.68) 18%,rgba(226,187,116,.2) 82%,transparent);
+  filter:drop-shadow(0 0 7px rgba(230,190,120,.3));
+}
+.gate-side-left{left:22px}.gate-side-right{right:22px}
+.gate-bottom{
+  position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  padding:0 16px;background:#211321;color:#e9c989;font-size:23px;
+}
+.intro-inner{
+  width:min(90vw,570px);
+  padding:clamp(24px,5vh,46px) 22px;
+  border:1px solid rgba(232,196,126,.24);
+  border-radius:190px 190px 24px 24px;
+  background:linear-gradient(180deg,rgba(255,244,222,.075),rgba(255,244,222,.025));
+  box-shadow:0 24px 80px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter:blur(5px);
+}
+.intro .kicker{
+  display:inline-block;padding:9px 15px;border:1px solid rgba(231,194,125,.36);
+  border-radius:999px;background:rgba(19,12,20,.3);
+  font-size:9px;letter-spacing:.24em;color:#f0d9ad;
+}
+.intro .names-mini{
+  margin:17px 0 12px;font-size:clamp(39px,8vw,65px);
+  text-shadow:0 4px 24px rgba(0,0,0,.25);
+}
+.intro .hint{
+  margin:0 auto 17px;color:#f0d39b;font-size:10px;letter-spacing:.23em;
+}
+.intro .scratch{
+  width:min(100%,430px);height:clamp(190px,29vh,235px);
+  border:1px solid rgba(247,218,158,.8);border-radius:18px;
+  box-shadow:0 15px 42px rgba(0,0,0,.35),0 0 0 5px rgba(225,187,113,.08);
+}
+.intro .progress{margin:17px auto 12px}
+.intro .note{color:#e8d8c4;font-size:14px}
+@media(max-width:560px){
+  .gate-frame{width:94vw;height:88svh;border-radius:48% 48% 14px 14px / 20% 20% 14px 14px}
+  .gate-frame:before{inset:9px}
+  .gate-side-left{left:14px}.gate-side-right{right:14px}
+  .intro-inner{width:min(88vw,440px);padding:clamp(20px,4vh,34px) 14px;border-radius:145px 145px 20px 20px}
+  .intro .names-mini{font-size:clamp(38px,10vw,54px);margin:14px 0 10px}
+  .intro .hint{font-size:9px;margin-bottom:14px}
+  .intro .scratch{height:clamp(175px,25vh,205px);border-radius:15px}
+  .intro .note{font-size:12px;line-height:1.5}
+  .intro .kicker{font-size:8px;letter-spacing:.16em;padding:8px 11px}
+}
+@media(max-height:680px){
+  .intro-inner{padding-top:14px;padding-bottom:14px}
+  .intro .names-mini{margin:8px 0}
+  .intro .scratch{height:170px}
+  .intro .progress{margin:10px auto 7px}
+}
+@media(prefers-reduced-motion:reduce){.gate-frame,.intro-inner{transition:none}}
+</style>
 </head>
 <body class="locked">
 <audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
@@ -608,6 +701,7 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
   <div id="hearts" class="field"></div>
   <div id="petals" class="field"></div>
   <div class="door left"></div><div class="door right"></div>
+  <div class="gate-frame" aria-hidden="true"><span class="gate-top">✦</span><span class="gate-side gate-side-left"></span><span class="gate-side gate-side-right"></span><span class="gate-bottom">❧</span></div>
 
   <div class="intro-inner">
     <div class="kicker">With love, blessings & a little magic</div>
