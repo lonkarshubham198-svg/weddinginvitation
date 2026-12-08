@@ -343,6 +343,34 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
   object-fit:cover;
   object-position:center;
 }
+/* SANGEET DJ LIGHT SHOW — colourful moving beams, scoped only to the Sangeet photo */
+.sangeet-card .celebration-photo{position:relative;isolation:isolate}
+.sangeet-card .celebration-photo::before,
+.sangeet-card .celebration-photo::after{content:"";position:absolute;inset:-35%;pointer-events:none;z-index:2}
+.sangeet-card .celebration-photo::before{
+  background:
+    linear-gradient(112deg,transparent 38%,rgba(255,45,110,.72) 46%,rgba(255,45,110,.12) 52%,transparent 60%),
+    linear-gradient(72deg,transparent 38%,rgba(38,210,255,.7) 46%,rgba(38,210,255,.1) 52%,transparent 60%),
+    linear-gradient(95deg,transparent 38%,rgba(255,215,65,.68) 46%,rgba(255,215,65,.1) 52%,transparent 60%);
+  background-size:100% 100%;
+  mix-blend-mode:screen;
+  opacity:.8;
+  animation:sangeetBeamSweep 4.2s ease-in-out infinite alternate,sangeetLightBlink 1.15s steps(2,end) infinite;
+}
+.sangeet-card .celebration-photo::after{
+  background:
+    radial-gradient(circle at 18% 28%,rgba(255,48,130,.85) 0 3%,transparent 17%),
+    radial-gradient(circle at 78% 22%,rgba(36,220,255,.85) 0 3%,transparent 18%),
+    radial-gradient(circle at 52% 78%,rgba(255,220,75,.75) 0 3%,transparent 17%);
+  mix-blend-mode:screen;
+  animation:sangeetSpotlight 3.4s ease-in-out infinite alternate,sangeetLightBlink .9s steps(2,end) infinite;
+}
+@keyframes sangeetBeamSweep{0%{transform:translateX(-12%) rotate(-8deg);filter:hue-rotate(0deg)}100%{transform:translateX(12%) rotate(8deg);filter:hue-rotate(35deg)}}
+@keyframes sangeetSpotlight{0%{transform:translate(-3%,-2%) scale(.92)}100%{transform:translate(3%,2%) scale(1.12)}}
+@keyframes sangeetLightBlink{0%,100%{opacity:.25}50%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){
+  .sangeet-card .celebration-photo::before,.sangeet-card .celebration-photo::after{animation:none;opacity:.25}
+}
 .celebration-body{
   position:relative;
   padding:34px 30px 38px;
@@ -1197,7 +1225,7 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
         </div>
       </article>
 
-      <article class="celebration-card">
+      <article class="celebration-card sangeet-card">
         <div class="celebration-photo">
           <img src="assets/sangeet-reference.jpg" alt="Sangeet celebration details">
         </div>
