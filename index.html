@@ -399,6 +399,11 @@ footer em{font-family:Great Vibes,cursive;color:#f2d58e;font-weight:400}
   .celebration-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .celebration-card:last-child{grid-column:1 / -1;max-width:520px;width:100%;justify-self:center}
 }
+/* REPLAY THE HALDI FLOWER SHOWER ONCE GUESTS ENTER THE MAIN INVITATION */
+.main-flower-overlay{position:fixed;inset:0;z-index:80;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .35s ease}
+.main-flower-overlay.show{visibility:visible;opacity:1}
+.main-flower-overlay .event-flower-field{position:absolute;inset:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.main-flower-overlay{display:none}}
 /* MAGICAL EVENT FLOWERS — starts when the celebrations section enters the screen */
 .events{position:relative}
 .event-flower-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
@@ -1085,6 +1090,10 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
 
 </div>
 
+<div id="mainFlowerOverlay" class="main-flower-overlay events" aria-hidden="true">
+  <div id="mainFlowerField" class="event-flower-field"></div>
+</div>
+
 <main>
 <section class="hero">
   <div class="hero-content">
@@ -1513,6 +1522,7 @@ function finish(){
   },1250);
 }
 function enterInvitation(){
+  playMainFlowerShower();
   intro.classList.add('leaving-welcome');
   setTimeout(()=>{
     intro.classList.add('hide');
@@ -1620,6 +1630,43 @@ document.getElementById('openInvitation').addEventListener('click',()=>{
     },{threshold:[0.18]});
     observer.observe(section);
   }else startFlowers();
+})();
+</script>
+
+<script id="main-page-flower-shower">
+(function(){
+  const overlay=document.getElementById('mainFlowerOverlay');
+  const field=document.getElementById('mainFlowerField');
+  if(!overlay||!field)return;
+  const symbols=[
+    ['✽','#ffffff',false],['❀','#fffdf2',false],['✾','#fff7b8',false],['✿','#ffe58a',false],
+    ['❀','#ffd36f',false],['✽','#fffaf0',false],['✿','#fff1a8',false],['❀','#ffffff',false],
+    ['✿','#ffe8f1',false],['✾','#ffb7cf',false],['♥','#ff6f91',true],['♥','#e84d67',true],
+    ['♡','#ffb3c7',true],['✽','#f8c9dc',false]
+  ];
+  let played=false;
+  window.playMainFlowerShower=function(){
+    if(played)return;
+    played=true;
+    const count=window.innerWidth<600?34:46;
+    for(let i=0;i<count;i++){
+      const item=symbols[Math.floor(Math.random()*symbols.length)];
+      const el=document.createElement('span');
+      el.className='event-flower'+(item[2]?' heart':'');
+      el.textContent=item[0];
+      el.style.setProperty('--x',(Math.random()*100)+'%');
+      el.style.setProperty('--s',(18+Math.random()*18)+'px');
+      el.style.setProperty('--fs',(16+Math.random()*18)+'px');
+      el.style.setProperty('--c',item[1]);
+      el.style.setProperty('--d',(3.6+Math.random()*3.2)+'s');
+      el.style.setProperty('--delay',(Math.random()*1.7)+'s');
+      el.style.setProperty('--drift',(-80+Math.random()*160)+'px');
+      field.appendChild(el);
+    }
+    overlay.classList.add('show','flowers-active');
+    window.setTimeout(()=>overlay.classList.remove('show'),7600);
+    window.setTimeout(()=>{field.replaceChildren();overlay.classList.remove('flowers-active');},8100);
+  };
 })();
 </script>
 
