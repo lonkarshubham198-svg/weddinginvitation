@@ -1038,6 +1038,14 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
 @media(max-width:560px){.intro.gate-stage .gate-open-button{min-width:215px;min-height:60px;font-size:11px}.gate-tap-cue{height:39px;gap:15px}}
 @media(prefers-reduced-motion:reduce){.intro.gate-stage .gate-finger,.gate-tap-cue span{animation:none}}
 </style>
+
+<style id="gate-opening-celebration">
+/* Hearts and falling blossoms appear above the doors as they begin to open */
+.intro.gate-stage #hearts,.intro.gate-stage #petals{z-index:25}
+.falling-flower{position:absolute;top:-38px;left:var(--left);font-style:normal;font-size:var(--size);line-height:1;color:var(--flower-color);opacity:0;text-shadow:0 2px 12px rgba(255,225,170,.42);animation:gateFlowerFall var(--duration) linear var(--delay) forwards;will-change:transform,opacity}
+@keyframes gateFlowerFall{0%{transform:translate3d(0,-3vh,0) rotate(0deg);opacity:0}10%{opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:0}}
+@media(prefers-reduced-motion:reduce){.falling-flower{animation:none;display:none}}
+</style>
 </head>
 <body class="locked">
 <audio id="bgMusic" loop preload="auto"><source src="assets/invitation-music.mp3" type="audio/mpeg"></audio>
@@ -1475,10 +1483,28 @@ function petalMagic(){
   const f=document.getElementById('petals'),colors=['#f2a6b6','#f9d7df','#e6c46f','#fff0d9'];
   for(let i=0;i<64;i++){let p=document.createElement('i');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.background=colors[i%4];p.style.setProperty('--dur',(4.2+Math.random()*3)+'s');p.style.setProperty('--x',((Math.random()*2-1)*180)+'px');p.style.animationDelay=(Math.random()*1.4)+'s';f.appendChild(p)}
 }
+function flowerMagic(){
+  const f=document.getElementById('petals'),symbols=['✿','❀','✽','✾','❁'],colors=['#f7c8d7','#fff0dc','#f0d28b','#f4a9bf'];
+  for(let i=0;i<34;i++){
+    const flower=document.createElement('i');
+    flower.className='falling-flower';
+    flower.textContent=symbols[i%symbols.length];
+    flower.style.setProperty('--left',(Math.random()*100)+'%');
+    flower.style.setProperty('--size',(15+Math.random()*17)+'px');
+    flower.style.setProperty('--flower-color',colors[i%colors.length]);
+    flower.style.setProperty('--duration',(5+Math.random()*3)+'s');
+    flower.style.setProperty('--delay',(Math.random()*1.8)+'s');
+    flower.style.setProperty('--drift',((Math.random()*2-1)*125)+'px');
+    flower.style.setProperty('--spin',((Math.random()*2-1)*420)+'deg');
+    f.appendChild(flower);
+  }
+}
 function finish(){
   if(done)return;
   done=true;
+  heartMagic();
   petalMagic();
+  flowerMagic();
   intro.classList.add('door-open');
   setTimeout(()=>{
     document.getElementById('gatePrompt').hidden=true;
