@@ -1181,7 +1181,8 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
       <div class="prewedding-reel-heading"><span aria-hidden="true">🎞️</span><h3>Our Pre-Wedding Reel</h3></div>
       <div class="prewedding-reel-frame">
         <iframe
-          src="https://www.youtube-nocookie.com/embed/1AhKTAKjjaU?playsinline=1&rel=0"
+          id="preWeddingVideoFrame"
+          src="https://www.youtube-nocookie.com/embed/1AhKTAKjjaU?playsinline=1&rel=0&enablejsapi=1"
           title="Shubham and Ashwini pre-wedding reel"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -1351,6 +1352,62 @@ footer h2,footer em,.footer-business,.footer-family-label,.footer-scroll-cta{col
 <script>
 // The teaser video and wedding song are mutually exclusive.
 // Playing the video pauses the song. Pausing or ending the video resumes the song.
+// Keep the main wedding song in sync with the Pre-Wedding YouTube reel.
+(function setupPreWeddingMusicSync(){
+  const frame=document.getElementById('preWeddingVideoFrame');
+  const audio=document.getElementById('bgMusic');
+  const musicBtn=document.getElementById('musicBtn');
+  if(!frame||!audio||!musicBtn)return;
+  let player=null;
+  let apiReady=!!(window.YT&&window.YT.Player);
+
+  function pauseSong(){
+    audio.pause();
+    musicBtn.textContent='♪';
+    musicBtn.classList.remove('playing');
+  }
+  function resumeSong(){
+    audio.muted=false;
+    audio.volume=.82;
+    const p=audio.play();
+    if(p&&typeof p.catch==='function')p.catch(()=>{});
+    musicBtn.textContent='❚❚';
+    musicBtn.classList.add('playing');
+  }
+  function initPlayer(){
+    if(!apiReady||player)return;
+    player=new YT.Player(frame,{
+      events:{
+        onStateChange:function(event){
+          if(event.data===YT.PlayerState.PLAYING){
+            pauseSong();
+          }else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){
+            resumeSong();
+          }
+        },
+        onError:function(event){
+          console.error('Pre-Wedding YouTube player error:',event.data);
+          resumeSong();
+        }
+      }
+    });
+  }
+  if(apiReady){initPlayer();return;}
+  const previous=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=function(){
+    if(typeof previous==='function')previous();
+    apiReady=!!(window.YT&&window.YT.Player);
+    initPlayer();
+  };
+  if(!document.getElementById('youtube-iframe-api')){
+    const tag=document.createElement('script');
+    tag.id='youtube-iframe-api';
+    tag.src='https://www.youtube.com/iframe_api';
+    tag.onerror=function(){console.error('Could not load the YouTube player API for the Pre-Wedding reel.');};
+    document.head.appendChild(tag);
+  }
+})();
+
 const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
 (function setupWeddingVideo(){
   const url=new URL(WEDDING_VIDEO_URL);
