@@ -1643,7 +1643,7 @@ function slowScrollBy(distance){
   const reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduceMotion){window.scrollBy(0,distance);return;}
   const start=window.scrollY, startTime=performance.now();
-  const duration=window.innerWidth<=560?1500:1700;
+  const duration=window.innerWidth<=560?500:550;
   function step(now){
     const t=Math.min(1,(now-startTime)/duration);
     const eased=t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
