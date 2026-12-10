@@ -1461,6 +1461,9 @@ const WEDDING_VIDEO_URL = 'https://www.youtube.com/watch?v=nv3Y8XI3TT0';
     });
   }
   function loadYouTubeAPI(){
+    // The Pre-Wedding section may have loaded the YouTube API before this
+    // button is clicked. Re-check the live global, not only the initial flag.
+    apiReady=!!(window.YT&&window.YT.Player);
     if(apiReady){createPlayer();return;}
     const previous=window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady=function(){
